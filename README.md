@@ -1,11 +1,13 @@
 # ANTLOOK — download di sviluppo
 
-Versione 0.1.0-alpha02: correzione del crash iniziale e nuova icona Android.
+[Scarica direttamente ANTLOOK 0.1.0-alpha02.apk](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v0.1.0-alpha02/ANTLOOK-0.1.0-alpha02.apk)
 
-**Non ancora pronta per la posta reale: accesso Microsoft/Google da configurare.**
+**Accesso Microsoft/Google ancora da configurare. Non pronta per la casella principale.**
 
-[Release e APK](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/tag/v0.1.0-alpha02)
+Corretto il crash iniziale e aggiornata l’icona. 112 test host superati. L’APK firmato ha superato anche l’avvio e l’apertura della schermata account su emulatore Android 36 in quattro formati, con tema chiaro e scuro. Il download completo senza login è stato verificato.
 
-112 test Android host superati. APK release compilato e firma verificata. Nessun collaudo completato su telefono o emulatore completo; virtualizzazione Windows non disponibile. I test host non sostituiscono il collaudo dell’APK.
+[Rapporto e limiti del collaudo](ANTLOOK-test-emulatore.md) · [Test riuscito su GitHub Actions](https://github.com/antonionovelli92/ANTLOOK-downloads/actions/runs/48969041996)
 
-Gli asset della release includono APK, checksum, rapporto delle verifiche e archivio completo dei sorgenti corrispondenti (`ANTLOOK-0.1.0-alpha02-sorgenti.zip`). Basato su Thunderbird/K-9 Mail, con licenze e attribuzioni conservate nei sorgenti. Sviluppo assistito da Codex.
+[Release con APK, checksum e sorgenti corrispondenti](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/tag/v0.1.0-alpha02). Il file ANTLOOK-test-di-avvio.md allegato inizialmente precede il collaudo cloud: il rapporto sopra aggiorna quella verifica.
+
+Basato su Thunderbird/K-9 Mail. Sorgenti e licenze nell’asset ANTLOOK-0.1.0-alpha02-sorgenti.zip. Sviluppo assistito da Codex.
