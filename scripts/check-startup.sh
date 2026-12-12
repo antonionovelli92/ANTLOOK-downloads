@@ -25,10 +25,22 @@ for scenario in phone:1080x2340:420 phone-landscape:2340x1080:420 expanded:2160x
   grep -Eq 'ResumedActivity[:=].*it.antlook.app' "reports/$name-activities.txt"
   grep -q 'it.antlook.app' "reports/$name-ui.xml"
   python3 - "$name" <<'PY'
-import re, subprocess, sys, xml.etree.ElementTree as ET
+import re, subprocess, sys, time, xml.etree.ElementTree as ET
 name = sys.argv[1]
 root = ET.parse(f"reports/{name}-ui.xml")
-button = next(node for node in root.iter("node") if node.get("resource-id") == "onboarding_welcome_start_button")
+button = None
+for attempt in range(5):
+    button = next((node for node in root.iter("node") if node.get("resource-id") == "onboarding_welcome_start_button"), None)
+    if button is not None:
+        break
+    frame = next(root.iter("node"))
+    x0, y0, width, height = map(int, re.findall(r"\d+", frame.get("bounds")))
+    subprocess.run(["adb", "shell", "input", "swipe", str(width//2), str(height*4//5), str(width//2), str(height//5), "500"], check=True)
+    time.sleep(1)
+    subprocess.run(["adb", "shell", "uiautomator", "dump", "/sdcard/antlook-ui.xml"], check=True)
+    subprocess.run(["adb", "pull", "/sdcard/antlook-ui.xml", f"reports/{name}-ui.xml"], check=True)
+    root = ET.parse(f"reports/{name}-ui.xml")
+assert button is not None, "Start button remains unreachable after scrolling"
 x1, y1, x2, y2 = map(int, re.findall(r"\d+", button.get("bounds")))
 assert x2 > x1 and y2 > y1, "Start button is not visible"
 subprocess.run(["adb", "shell", "input", "tap", str((x1+x2)//2), str((y1+y2)//2)], check=True)
