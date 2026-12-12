@@ -22,7 +22,24 @@ for scenario in phone:1080x2340:420 phone-landscape:2340x1080:420 expanded:2160x
   adb pull /sdcard/antlook-ui.xml "reports/$name-ui.xml"
   grep -q 'Status: ok' "reports/$name-launch.txt"
   ! grep -Eq 'FATAL EXCEPTION|Fatal signal' "reports/$name-crash.txt"
-  grep -Eq 'mResumedActivity:.*it.antlook.app' "reports/$name-activities.txt"
+  grep -Eq 'ResumedActivity[:=].*it.antlook.app' "reports/$name-activities.txt"
   grep -q 'it.antlook.app' "reports/$name-ui.xml"
-  echo "$name: PASS" | tee -a reports/results.txt
+  python3 - "$name" <<'PY'
+import re, subprocess, sys, xml.etree.ElementTree as ET
+name = sys.argv[1]
+root = ET.parse(f"reports/{name}-ui.xml")
+button = next(node for node in root.iter("node") if node.get("resource-id") == "onboarding_welcome_start_button")
+x1, y1, x2, y2 = map(int, re.findall(r"\d+", button.get("bounds")))
+assert x2 > x1 and y2 > y1, "Start button is not visible"
+subprocess.run(["adb", "shell", "input", "tap", str((x1+x2)//2), str((y1+y2)//2)], check=True)
+PY
+  sleep 5
+  adb shell uiautomator dump /sdcard/antlook-account.xml
+  adb pull /sdcard/antlook-account.xml "reports/$name-account.xml"
+  adb shell screencap -p /sdcard/antlook-account.png
+  adb pull /sdcard/antlook-account.png "reports/$name-account.png"
+  adb logcat -d -b crash > "reports/$name-crash.txt"
+  ! grep -Eq 'FATAL EXCEPTION|Fatal signal' "reports/$name-crash.txt"
+  grep -q 'AccountAutoDiscoveryContent' "reports/$name-account.xml"
+  echo "$name: STARTUP AND ACCOUNT SCREEN PASS" | tee -a reports/results.txt
 done
