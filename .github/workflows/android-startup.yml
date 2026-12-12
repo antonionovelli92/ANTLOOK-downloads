@@ -1,0 +1,42 @@
+name: Android APK startup
+on:
+  push:
+    paths:
+      - '.github/workflows/android-startup.yml'
+      - 'scripts/check-startup.sh'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  startup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Download exact release APK
+        run: |
+          curl --fail --location --retry 3 -o antlook.apk https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v0.1.0-alpha02/ANTLOOK-0.1.0-alpha02.apk
+          echo '21e62cf206a86a6eee79b762a5daf913e2759695ff0bcec85927dd1d1efa5dd9  antlook.apk' | sha256sum --check
+      - name: Enable emulator KVM on disposable runner
+        run: |
+          sudo chmod 666 /dev/kvm
+      - name: Install and launch release on Android 36
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7_pro
+          ram-size: 2048M
+          disable-animations: false
+          emulator-boot-timeout: 600
+          script: bash scripts/check-startup.sh
+      - name: Save screenshots and logs
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: android36-startup
+          path: reports/
+          retention-days: 7
