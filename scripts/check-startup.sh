@@ -12,7 +12,7 @@ for scenario in phone:1080x2340:420 phone-landscape:2340x1080:420 expanded:2160x
   adb shell wm density "$density"
   adb shell cmd uimode night "$([[ "$name" == expanded* ]] && echo yes || echo no)"
   adb logcat -c
-  adb shell am start -W -n "$activity" | tee "reports/$name-launch.txt"
+  adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n "$activity" | tee "reports/$name-launch.txt"
   sleep 10
   adb logcat -d -b crash > "reports/$name-crash.txt"
   adb shell dumpsys activity activities > "reports/$name-activities.txt"
