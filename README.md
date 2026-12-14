@@ -1,17 +1,27 @@
 # ANTLOOK · Android
 
-[Scarica ANTLOOK 1.2.0 per Android](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.2.0/ANTLOOK-1.2.0.apk)
+[Scarica ANTLOOK 1.3.0 per Android](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.3.0/ANTLOOK-1.3.0.apk)
 
-L’APK aggiorna 1.0.0, 1.1.0 e 1.1.1 mantenendo la stessa firma. Per Hotmail e Outlook inserisci l’indirizzo completo, tocca Successivo e poi Accedi. Completa il login sulla pagina Microsoft. Controlla che l’accesso IMAP sia attivo in [Outlook.com](https://support.microsoft.com/it-it/outlook/pop-imap-and-smtp-settings-for-outlook-com).
+L’APK aggiorna 1.0.0, 1.1.0, 1.1.1 e 1.2.0 mantenendo la stessa firma. Per Hotmail e Outlook inserisci l’indirizzo completo, tocca Successivo e poi Accedi. Completa il login sulla pagina Microsoft. Controlla che l’accesso IMAP sia attivo in [Outlook.com](https://support.microsoft.com/it-it/outlook/pop-imap-and-smtp-settings-for-outlook-com).
 
-## 1.2.0 · Ricerca, scrittura e bozze
+## 1.3.0 · Azioni, promemoria e invio programmato
+
+- Tieni premuta una cartella in **Caselle** per aggiungerla ai Preferiti. Ripeti il gesto per rimuoverla. Alla scadenza del promemoria il messaggio viene riportato in alto tra quelli caricati e visibili, finché non rimuovi il promemoria.
+
+- Scorri a destra per alternare letto e non letto. Scorri a sinistra e tocca i puntini, la bandierina o il cestino. Il gesto da solo non elimina il messaggio. Le azioni singole personalizzate rimangono disponibili in **Impostazioni generali → Interazione → Azioni di scorrimento**.
+- Tieni premuto un messaggio per rispondere, inoltrare, scegliere un colore o impostare **Ricordamelo**. Le azioni disponibili dipendono dalla cartella, dal tipo di messaggio e dal provider.
+- I colori, la lista VIP e gli orari dei promemoria restano sul dispositivo. Il server può sincronizzare la bandierina. Spostare la mail in un’altra cartella può interrompere il collegamento al promemoria. Per ricevere avvisi autorizza le notifiche Android.
+- Per programmare un messaggio scegli **⋯ → Invia più tardi** nella scheda di scrittura. Conferma la data e l’ora. Il messaggio rimane in Posta in uscita sul telefono. Puoi eliminarlo prima della scadenza per annullarlo. La consegna può slittare per assenza di rete o restrizioni energetiche. Anche i promemoria risentono delle restrizioni di Android.
+- Attivare un filtro passa a **Tutte**. Poi puoi restringere la categoria. Se non ci sono risultati, tocca **Mostra tutti i messaggi** per azzerare la selezione.
+
+## Ricerca, scrittura e bozze
 
 - Tocca il simbolo del filtro per vedere le non lette. Tocca **Filtrate per** per combinare stato, bandierina, destinatario, allegati, priorità e data di oggi. Nella vista unificata puoi scegliere anche tra gli account presenti nei messaggi caricati. Conferma con la spunta o trascina la scheda verso il basso per annullare. Il cerchio azzurro disattiva il filtro. Toccandolo di nuovo riattivi gli ultimi criteri nella stessa vista.
 - I filtri si applicano ai messaggi caricati. Priorità include le email contrassegnate e gli oggetti urgenti riconosciuti tra le non lette tramite parole chiave locali italiane e inglesi.
 - La scheda di scrittura usa l’oggetto come titolo e lo riduce durante lo scorrimento. Con poca altezza disponibile il titolo passa direttamente alla barra superiore.
 - Tieni premuto un messaggio per vedere l’anteprima locale e le azioni rapide. Scorri verticalmente con due dita per selezionare più righe. Tocca il titolo compatto della casella per risalire in cima.
-- La ricerca evidenzia le parole in mittente, oggetto e anteprima dei messaggi caricati. Tocca il microfono per dettare con il servizio vocale di Android, che può usare la rete. Premi Cerca sulla tastiera per la ricerca estesa. In una cartella IMAP compatibile puoi poi cercare sul server.
-- Scorri verso il fondo di una cartella senza filtri per caricare la pagina successiva. Rimane il comando manuale per proseguire o riprovare. La dimensione della pagina non limita la posta sul server.
+- La ricerca evidenzia le parole in mittente, oggetto e anteprima dei messaggi caricati. Tocca il microfono per dettare con il servizio vocale di Android, che può usare la rete. Premi Cerca sulla tastiera per chiudere la tastiera mantenendo i risultati. La freccia accanto al testo avvia la ricerca estesa. In una cartella IMAP compatibile puoi poi cercare sul server.
+- Scorri verso il fondo di una cartella per caricare la pagina successiva. Rimane il comando manuale per proseguire o riprovare. La dimensione della pagina non limita la posta sul server.
 - Trascina verso il basso la testata della scheda di scrittura oppure tocca la freccia in basso per salvare e ridurre una bozza. Tocca il riquadro sotto la barra per riaprirla. Con più bozze puoi scorrerle e sceglierne una dal menu. La barra conserva fino a 12 riferimenti per account. Le altre bozze restano nella cartella Bozze.
 - Nel menu del messaggio completo, **Passaggi chiave** mostra fino a tre frasi estratte sul telefono. Le regole privilegiano scadenze e appuntamenti e possono tralasciare dettagli. Tocca il riquadro per chiuderlo.
 - La rubrica ha la precedenza sui simboli locali di alcuni domini aziendali. Un simbolo non garantisce l’autenticità del mittente.
@@ -34,7 +44,6 @@ L’APK aggiorna 1.0.0, 1.1.0 e 1.1.1 mantenendo la stessa firma. Per Hotmail e 
 ## Lettura e comandi
 
 - Le mail lette hanno mittente e oggetto più tenui. Il pallino blu e il grassetto indicano quelle da leggere.
-- Scorri una riga verso destra o sinistra per alternare letto e non letto. Per scegliere azioni diverse cerca **Azioni di scorrimento** nelle impostazioni generali. L'aggiornamento sostituisce la coppia predefinita Archivia e Letto.
 - Quando apri un messaggio parziale, ANTLOOK richiede il contenuto completo. Un download può includere allegati e consumare dati mobili. Se fallisce, tocca la freccia di download per riprovare.
 - Le immagini esterne possono segnalare l’apertura al mittente. Per i nuovi account e le caselle personali Hotmail, Live e Outlook aggiornate dalla precedente impostazione **No**, il caricamento è automatico. Puoi cambiarlo da **Mostra sempre le immagini** nelle impostazioni dell’account. Le immagini esterne nello spam restano bloccate fino a una richiesta esplicita.
 - Il filtro rimane accanto a **Cerca**. Il menu con i tre puntini usa lo stesso stile. Nella vista a due colonne la barra laterale si sovrappone al messaggio, che conserva l'intera larghezza. Puoi scorrere oltre la barra per leggere anche l'ultima riga.
@@ -62,6 +71,6 @@ Da Android 12 con accelerazione hardware la sfocatura dietro la barra di ricerca
 
 Accesso e lettura confermati su Hotmail nella versione precedente. La consegna a schermo spento e l’invio vanno verificati sul dispositivo. L’accesso Google resta da configurare.
 
-[APK, checksum e archivio completo dei sorgenti](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/tag/v1.2.0)
+[APK, checksum e archivio completo dei sorgenti](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/tag/v1.3.0)
 
-Basato su Thunderbird Android e K-9 Mail. Le licenze sono incluse nel file ANTLOOK-1.2.0-sorgenti.zip.
+Basato su Thunderbird Android e K-9 Mail. Le licenze sono incluse nel file ANTLOOK-1.3.0-sorgenti.zip.
