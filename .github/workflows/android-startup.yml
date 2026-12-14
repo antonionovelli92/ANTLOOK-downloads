@@ -1,4 +1,4 @@
-name: Android APK startup & mailbox 03
+name: ANTLOOK 1.4.0 • Android 36
 on:
   push:
     paths:
@@ -27,8 +27,8 @@ jobs:
           }
           asset ANTLOOK-1.4.0.apk antlook.apk
           asset ANTLOOK-1.4.0-sorgenti.zip sources.zip
-          echo 'd8cd7be08ee38896a6783626209984257e0f8bd57612130dc0cde55a668ad371  antlook.apk' | sha256sum --check
-          echo '8d7791550188e8925374cdb16c966be3dedf0ca89dab3f79037aa23c91021da6  sources.zip' | sha256sum --check
+          echo '07caf8130f3b6ae402c5208a3fea978e9d3be90cbac2ebba6d8e9b8e0ccb3df1  antlook.apk' | sha256sum --check
+          echo '873cb01d80c0eedb9873b9afc0222263792dd5b56fe3d73bd376bc7a616ad5ae  sources.zip' | sha256sum --check
       - uses: actions/cache/save@v4
         with:
           key: antlook-signed-${{ github.run_id }}-${{ github.run_attempt }}
@@ -36,6 +36,10 @@ jobs:
             antlook.apk
             sources.zip
   startup:
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [startup, mail, gestures]
     needs: candidate
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -50,7 +54,11 @@ jobs:
           path: |
             antlook.apk
             sources.zip
+      - name: Build isolated Android Keystore check
+        if: matrix.suite == 'startup'
+        run: bash scripts/build-vault-check.sh
       - name: Prepare disposable loopback mailbox
+        if: matrix.suite != 'startup'
         run: bash scripts/test-mail.sh
       - name: Enable emulator KVM on disposable runner
         run: |
@@ -65,11 +73,11 @@ jobs:
           ram-size: 3072M
           disable-animations: false
           emulator-boot-timeout: 600
-          script: bash scripts/check-mail.sh
+          script: bash scripts/check-${{ matrix.suite }}.sh
       - name: Save screenshots and logs
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: android36-startup
+          name: android36-${{ matrix.suite }}
           path: reports/
           retention-days: 7

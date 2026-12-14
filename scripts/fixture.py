@@ -82,33 +82,63 @@ def test():
         root=screen('closed-sync',9)
     assert find(root,'Programma numero') is not None,'No test mail'
     record('IMAP PASS')
-    y=xy(find(root,'Programma numero'))[1]
-    sh('input','swipe',1070,y,517,y+4,430)
-    screen('swipe-left')
-    sh('input','swipe',400,1330,408,835,510)
-    sh('input','swipe',400,700,400,1280,530)
-    root=screen('after-scroll')
-    y=xy(find(root,'Programma numero'))[1]
-    sh('input','swipe',175,y,539,y,430)
-    screen('swipe-right')
-    sh('input','swipe',380,1400,375,860,510)
-    sh('input','swipe',380,680,385,1320,530)
-    root=screen('swipe-reset')
-    x,y=xy(find(root,'Programma numero'))
-    sh('input','swipe',x,y,x,y,830)
-    actions=screen('actions')
-    if find(actions,'Ricordamelo|Remind me') is not None:
-        tap(actions,'Ricordamelo|Remind me')
-        when=screen('remind')
-        if find(when,'più tardi|later|ora e data|data e ora') is not None:
-            tap(when,'più tardi|later|ora e data|data e ora')
-            screen('calendar')
-    sh('input','keyevent','BACK')
-    root=screen('list-return')
-    if find(root,'Programma numero') is None or find(root,'Ricordamelo|Remind me') is not None:
-        stop()
-        launch()
-        root=screen('list-reload')
+    if 'gestures' in sys.argv:
+        tap(root,'^Filter messages,')
+        filtered=screen('filtered',2)
+        assert find(filtered,'Programma numero 00') is not None
+        assert find(filtered,'Programma numero 01') is None, 'Read message in unread filter'
+        tap(filtered,'^Filtered by$')
+        filters=screen('filter-panel')
+        assert find(filters,'^Filters$') is not None
+        sh('input','keyevent','BACK')
+        time.sleep(1)
+        tap(filtered,'^Turn off filters$')
+        root=screen('reset',2)
+        assert find(root,'Programma numero 01') is not None
+        record('FILTER PASS')
+        def subjects(tree):
+            return [v.get('text') for v in tree.iter('node') if v.get('text','').startswith('Programma numero')]
+        before=subjects(root)
+        assert before[1].endswith("01")
+        y=xy(find(root,'Programma numero 01'))[1]
+        sh('input','swipe',210,y,1120,y,450)
+        changed=screen('marked-unread',2)
+        assert subjects(changed)[:3]==before[:3], 'Unexpected change to arrival order'
+        assert find(changed,'Unread · 14') is not None, 'Read state unchanged'
+        record('ARRIVAL ORDER PASS')
+        root=changed
+        y=xy(find(root,'Programma numero'))[1]
+        sh('input','swipe',1070,y,517,y+4,430)
+        screen('swipe-left')
+        sh('input','swipe',400,1330,408,835,510)
+        sh('input','swipe',400,700,400,1280,530)
+        root=screen('after-scroll')
+        y=xy(find(root,'Programma numero'))[1]
+        sh('input','swipe',175,y,539,y,430)
+        screen('swipe-right')
+        sh('input','swipe',380,1400,375,860,510)
+        sh('input','swipe',380,680,385,1320,530)
+        root=screen('swipe-reset')
+        x,y=xy(find(root,'Programma numero'))
+        sh('input','swipe',x,y,x,y,830)
+        actions=screen('actions')
+        assert find(actions,'Ricordamelo|Remind me') is not None, 'Missing message actions'
+        if find(actions,'Ricordamelo|Remind me') is not None:
+            tap(actions,'Ricordamelo|Remind me')
+            when=screen('remind')
+            if find(when,'più tardi|later|ora e data|data e ora') is not None:
+                tap(when,'più tardi|later|ora e data|data e ora')
+                cal=screen('calendar')
+                assert find(cal,'Ricordamelo|Remind me') is not None, 'Missing date chooser'
+                record('REMINDER CARD PASS')
+        sh('input','keyevent','BACK')
+        root=screen('list-return')
+        if find(root,'Programma numero') is None or find(root,'Ricordamelo|Remind me') is not None:
+            stop()
+            launch()
+            root=screen('list-reload')
+        record('GESTURES PASS')
+        return
     tap(root,'Programma numero')
     root=screen('closed-reader',3)
     for n,w,h,mode in [('open',2448,1848,'yes'),('vertical',1848,2448,'no'),('closed',1248,1972,'yes')]:
@@ -133,7 +163,19 @@ def test():
     assert find(root,'Weekend') is not None and find(root,'Promemoria') is not None
     tap(root,':id/mail_minimize_tool$')
     root=screen('draft',5)
-    tap(root,'Weekend')
+    assert find(root,'Weekend') is not None
+    tap(root,'^Compose$')
+    second=screen('second-compose',2)
+    tap(second,':id/subject$')
+    sh('input','text','Viaggio')
+    time.sleep(1)
+    tap(second,':id/mail_minimize_tool$')
+    stack=screen('stack',6)
+    tap(stack,'^2 drafts$')
+    choices=screen('choose-draft')
+    assert find(choices,'Weekend') is not None and find(choices,'Viaggio') is not None
+    record('DRAFT STACK PASS')
+    tap(choices,'Weekend')
     root=screen('restored',4)
     assert find(root,'Weekend') is not None and find(root,'Promemoria') is not None
     record('DRAFT PASS')
@@ -145,6 +187,9 @@ def test():
     root=screen('recipients',2)
     tap(root,':id/send$|^Send$')
     after=screen('sent',5)
+    for i in range(12):
+        if Path('/tmp/fixture-envelope').exists():break
+        time.sleep(1)
     assert 'Weekend' in Path('/tmp/fixture-message').read_text(errors='replace')
     dest=Path('/tmp/fixture-envelope').read_text()
     assert 'UNO@EXAMPLE.TEST' in dest and 'DUE@EXAMPLE.TEST' in dest, dest
