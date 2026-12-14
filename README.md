@@ -1,14 +1,17 @@
 # ANTLOOK · Android
 
-[Scarica ANTLOOK 1.3.0 per Android](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.3.0/ANTLOOK-1.3.0.apk)
+[Scarica ANTLOOK 1.4.0 per Android](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.4.0/ANTLOOK-1.4.0.apk)
 
-L’APK aggiorna 1.0.0, 1.1.0, 1.1.1 e 1.2.0 mantenendo la stessa firma. Per Hotmail e Outlook inserisci l’indirizzo completo, tocca Successivo e poi Accedi. Completa il login sulla pagina Microsoft. Controlla che l’accesso IMAP sia attivo in [Outlook.com](https://support.microsoft.com/it-it/outlook/pop-imap-and-smtp-settings-for-outlook-com).
+L’APK aggiorna 1.0.0, 1.1.0, 1.1.1, 1.2.0 e 1.3.0 mantenendo la stessa firma. Per Hotmail e Outlook inserisci l’indirizzo completo, tocca Successivo e poi Accedi. Completa il login sulla pagina Microsoft. Controlla che l’accesso IMAP sia attivo in [Outlook.com](https://support.microsoft.com/it-it/outlook/pop-imap-and-smtp-settings-for-outlook-com).
 
-## 1.3.0 · Azioni, promemoria e invio programmato
+## 1.4.0 · Bozze, gesti e lettura sul Fold
 
-- Tieni premuta una cartella in **Caselle** per aggiungerla ai Preferiti. Ripeti il gesto per rimuoverla. Alla scadenza del promemoria il messaggio viene riportato in alto tra quelli caricati e visibili, finché non rimuovi il promemoria.
+- Quando concedi l’accesso ai contatti, la foto locale associata all’indirizzo ha la precedenza. Per i nomi composti compaiono le iniziali del primo e dell’ultimo nome. Netflix, Samsung e NBA hanno simboli locali riconosciuti per dominio.
+- Le nuove anteprime rimuovono i frammenti di tracciamento delle newsletter anche nel testo esteso delle notifiche Android che viene mostrato sugli orologi abbinati. La mail originale rimane intatta.
 
-- Scorri a destra per alternare letto e non letto. Scorri a sinistra e tocca i puntini, la bandierina o il cestino. Il gesto da solo non elimina il messaggio. Le azioni singole personalizzate rimangono disponibili in **Impostazioni generali → Interazione → Azioni di scorrimento**.
+- Tieni premuta una cartella in **Caselle** per aggiungerla ai Preferiti. Ripeti il gesto per rimuoverla. Con l’ordinamento per data, le notifiche dei promemoria e le modifiche allo stato di lettura lasciano le mail al proprio posto.
+
+- Con le azioni rapide predefinite, scorri brevemente verso destra per vedere **Letto** o **Da leggere** e **Ricordamelo**. Scorri a fondo verso destra per cambiare subito lo stato di lettura. Scorri a sinistra e tocca i puntini, la bandierina o il cestino. Il gesto da solo non elimina il messaggio. Le azioni singole personalizzate rimangono disponibili in **Impostazioni generali → Interazione → Azioni di scorrimento**.
 - Tieni premuto un messaggio per rispondere, inoltrare, scegliere un colore o impostare **Ricordamelo**. Le azioni disponibili dipendono dalla cartella, dal tipo di messaggio e dal provider.
 - I colori, la lista VIP e gli orari dei promemoria restano sul dispositivo. Il server può sincronizzare la bandierina. Spostare la mail in un’altra cartella può interrompere il collegamento al promemoria. Per ricevere avvisi autorizza le notifiche Android.
 - Per programmare un messaggio scegli **⋯ → Invia più tardi** nella scheda di scrittura. Conferma la data e l’ora. Il messaggio rimane in Posta in uscita sul telefono. Puoi eliminarlo prima della scadenza per annullarlo. La consegna può slittare per assenza di rete o restrizioni energetiche. Anche i promemoria risentono delle restrizioni di Android.
@@ -22,7 +25,8 @@ L’APK aggiorna 1.0.0, 1.1.0, 1.1.1 e 1.2.0 mantenendo la stessa firma. Per Hot
 - Tieni premuto un messaggio per vedere l’anteprima locale e le azioni rapide. Scorri verticalmente con due dita per selezionare più righe. Tocca il titolo compatto della casella per risalire in cima.
 - La ricerca evidenzia le parole in mittente, oggetto e anteprima dei messaggi caricati. Tocca il microfono per dettare con il servizio vocale di Android, che può usare la rete. Premi Cerca sulla tastiera per chiudere la tastiera mantenendo i risultati. La freccia accanto al testo avvia la ricerca estesa. In una cartella IMAP compatibile puoi poi cercare sul server.
 - Scorri verso il fondo di una cartella per caricare la pagina successiva. Rimane il comando manuale per proseguire o riprovare. La dimensione della pagina non limita la posta sul server.
-- Trascina verso il basso la testata della scheda di scrittura oppure tocca la freccia in basso per salvare e ridurre una bozza. Tocca il riquadro sotto la barra per riaprirla. Con più bozze puoi scorrerle e sceglierne una dal menu. La barra conserva fino a 12 riferimenti per account. Le altre bozze restano nella cartella Bozze.
+- Trascina verso il basso la testata della scheda di scrittura oppure tocca la freccia in basso per salvare e ridurre una bozza. Tocca il riquadro sotto la barra per riaprirla. Con più bozze, scorri di lato per cambiare scheda oppure tocca il numero per vederle insieme e sceglierne una. La X sulla scheda ridotta toglie la scorciatoia e conserva la bozza. La barra conserva fino a 12 riferimenti per account. Le altre bozze restano nella cartella Bozze.
+- Sui dispositivi compatibili da Android 12 puoi richiedere la traduzione dall’inglese all’italiano dei primi 4.000 caratteri tramite il servizio di traduzione Android. La disponibilità dipende dal dispositivo.
 - Nel menu del messaggio completo, **Passaggi chiave** mostra fino a tre frasi estratte sul telefono. Le regole privilegiano scadenze e appuntamenti e possono tralasciare dettagli. Tocca il riquadro per chiuderlo.
 - La rubrica ha la precedenza sui simboli locali di alcuni domini aziendali. Un simbolo non garantisce l’autenticità del mittente.
 - In **Impostazioni generali → Avviso di servizio**, disattiva solo la categoria di servizio di Android per nascondere “Ricezione attiva”. Le email usano categorie separate. Su Android 14 e successivi, se rimuovi l’avviso con un gesto, i normali cambi di rete non lo ripubblicano durante la stessa sessione. Android può mostrarlo di nuovo quando il servizio riparte.
@@ -56,7 +60,7 @@ L’APK aggiorna 1.0.0, 1.1.0, 1.1.1 e 1.2.0 mantenendo la stessa firma. Per Hot
   basato su oggetto e mittente. Se una categoria è imprecisa, il messaggio rimane in Tutte.
 - Tocca il simbolo del filtro accanto a **Cerca**. Puoi mostrare solo le email
   non lette, lette, contrassegnate o con allegati nella categoria attiva.
-  Per togliere il filtro scegli Tutte nel menu. La ricerca testuale usa l'intera
+  Per togliere il filtro tocca il pulsante azzurro. La ricerca testuale usa l'intera
   cartella. I filtri si applicano ai messaggi già caricati sul telefono.
 - Con la finestra ampia la riga della conversazione aperta diventa blu.
   In lettura trovi i comandi elimina, sposta, rispondi e scrivi.
@@ -69,8 +73,8 @@ L’APK aggiorna 1.0.0, 1.1.0, 1.1.1 e 1.2.0 mantenendo la stessa firma. Per Hot
 
 Da Android 12 con accelerazione hardware la sfocatura dietro la barra di ricerca segue lo scorrimento. La barra del lettore è traslucida per evitare di ridisegnare la mail due volte. Se Android disabilita la sfocatura tra finestre, i menu usano uno sfondo più coprente.
 
-Accesso e lettura confermati su Hotmail nella versione precedente. La consegna a schermo spento e l’invio vanno verificati sul dispositivo. L’accesso Google resta da configurare.
+La verifica della versione 1.4.0 include [aggiornamento e avvio](https://github.com/antonionovelli92/ANTLOOK-downloads/actions/runs/49388121412/job/152004752546), [gesti e filtri](https://github.com/antonionovelli92/ANTLOOK-downloads/actions/runs/49388121412/job/152004752487) e [posta e bozze](https://github.com/antonionovelli92/ANTLOOK-downloads/actions/runs/49389310610). La prova usa un emulatore Android 36 e una casella IMAP di prova. La consegna a schermo spento e la sincronizzazione con Hotmail vanno verificate sul dispositivo. L’accesso Google resta da configurare.
 
-[APK, checksum e archivio completo dei sorgenti](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/tag/v1.3.0)
+[APK, checksum e archivio completo dei sorgenti](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/tag/v1.4.0)
 
-Basato su Thunderbird Android e K-9 Mail. Le licenze sono incluse nel file ANTLOOK-1.3.0-sorgenti.zip.
+Basato su Thunderbird Android e K-9 Mail. Le licenze sono incluse nel file ANTLOOK-1.4.0-sorgenti.zip.
