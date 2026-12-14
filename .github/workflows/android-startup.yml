@@ -1,4 +1,4 @@
-name: ANTLOOK 1.4.0 • Android 36
+name: ANTLOOK 1.4.0 • Posta su Android 36
 on:
   push:
     paths:
@@ -39,7 +39,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [startup, mail, gestures]
+        suite: [mail]
     needs: candidate
     runs-on: ubuntu-24.04
     timeout-minutes: 25

@@ -30,6 +30,10 @@ def screen(n,delay=1):
             record(n+' '+str([x.get('text')[:40] for x in root.iter('node') if x.get('text')][:10]))
             return root
         except (AssertionError,ET.ParseError):time.sleep(1)
+        except subprocess.CalledProcessError as e:
+            if 'uiautomator' not in e.cmd or attempt==2:raise
+            record('UI automation interrupted during '+n)
+            time.sleep(2)
     raise RuntimeError(n+' View hierarchy unavailable')
 def find(root,pattern):
     return next((x for x in root.iter('node') if any(re.search(pattern,x.get(k,''),re.I) for k in ('resource-id','text','content-desc'))),None)
@@ -156,7 +160,7 @@ def test():
         record('GESTURES PASS')
         return
     tap(root,'Programma numero')
-    root=screen('closed-reader',3)
+    root=screen('closed-reader',7)
     for n,w,h,mode in [('open',2448,1848,'yes'),('vertical',1848,2448,'no'),('closed',1248,1972,'yes')]:
         resize(w,h,mode)
         root=screen(n+'-reading',2)
