@@ -1,4 +1,4 @@
-name: Android 36 • Fold8
+name: Android APK startup & mailbox 02
 on:
   push:
     paths:
@@ -50,8 +50,8 @@ jobs:
           path: |
             antlook.apk
             sources.zip
-      - name: Build isolated Android Keystore check from published sources
-        run: bash scripts/build-vault-check.sh
+      - name: Prepare disposable loopback mailbox
+        run: bash scripts/test-mail.sh
       - name: Enable emulator KVM on disposable runner
         run: |
           sudo chmod 666 /dev/kvm
@@ -65,7 +65,7 @@ jobs:
           ram-size: 3072M
           disable-animations: false
           emulator-boot-timeout: 600
-          script: bash scripts/check-startup.sh
+          script: bash scripts/check-mail.sh
       - name: Save screenshots and logs
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f

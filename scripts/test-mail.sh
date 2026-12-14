@@ -78,3 +78,4 @@ with imaplib.IMAP4('127.0.0.1',1143) as c:
     c.login("prova@example.test","fixture")
     assert c.select()[1] == [b'25']
 PY
+python3 scripts/sink.py >/tmp/smtp.log 2>&1 &

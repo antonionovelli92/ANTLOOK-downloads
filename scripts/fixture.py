@@ -41,9 +41,9 @@ def tap(root,pattern):
     assert node is not None, pattern
     sh('input','tap',*xy(node))
 def resize(w,h,night):
-    sh('wm','size',str(w)+'x'+str(h));sh('wm','density',420);sh('cmd','uimode','night',night);time.sleep(3)
+    sh('wm','size',str(w)+'x'+str(h));sh('wm','density',440);sh('cmd','uimode','night',night);time.sleep(3)
 def test():
-    resize(1080,2340,'no')
+    resize(1248,1972,'no')
     launch()
     stop()
     adb('root');adb('wait-for-device')
@@ -78,13 +78,40 @@ def test():
     launch()
     root=screen('closed-inbox')
     if find(root,'Programma numero') is None:
-        sh('input','swipe',510,500,510,1900,650)
+        sh('input','swipe',510,500,510,1650,650)
         root=screen('closed-sync',9)
     assert find(root,'Programma numero') is not None,'No test mail'
     record('IMAP PASS')
+    y=xy(find(root,'Programma numero'))[1]
+    sh('input','swipe',1070,y,517,y+4,430)
+    screen('swipe-left')
+    sh('input','swipe',400,1330,408,835,510)
+    sh('input','swipe',400,700,400,1280,530)
+    root=screen('after-scroll')
+    y=xy(find(root,'Programma numero'))[1]
+    sh('input','swipe',175,y,539,y,430)
+    screen('swipe-right')
+    sh('input','swipe',380,1400,375,860,510)
+    sh('input','swipe',380,680,385,1320,530)
+    root=screen('swipe-reset')
+    x,y=xy(find(root,'Programma numero'))
+    sh('input','swipe',x,y,x,y,830)
+    actions=screen('actions')
+    if find(actions,'Ricordamelo|Remind me') is not None:
+        tap(actions,'Ricordamelo|Remind me')
+        when=screen('remind')
+        if find(when,'più tardi|later|ora e data|data e ora') is not None:
+            tap(when,'più tardi|later|ora e data|data e ora')
+            screen('calendar')
+    sh('input','keyevent','BACK')
+    root=screen('list-return')
+    if find(root,'Programma numero') is None or find(root,'Ricordamelo|Remind me') is not None:
+        stop()
+        launch()
+        root=screen('list-reload')
     tap(root,'Programma numero')
     root=screen('closed-reader',3)
-    for n,w,h,mode in [('open',2160,1856,'yes'),('vertical',1856,2160,'no'),('closed',1080,2340,'yes')]:
+    for n,w,h,mode in [('open',2448,1848,'yes'),('vertical',1848,2448,'no'),('closed',1248,1972,'yes')]:
         resize(w,h,mode)
         root=screen(n+'-reading',2)
         assert find(root,'Programma numero|Programma della giornata') is not None
@@ -101,7 +128,7 @@ def test():
     tap(root,':id/message_content$')
     sh('input','text','Promemoria')
     root=screen('body')
-    resize(2160,1856,'yes')
+    resize(2448,1848,'yes')
     root=screen('opened-composer',2)
     assert find(root,'Weekend') is not None and find(root,'Promemoria') is not None
     tap(root,':id/mail_minimize_tool$')
@@ -110,6 +137,32 @@ def test():
     root=screen('restored',4)
     assert find(root,'Weekend') is not None and find(root,'Promemoria') is not None
     record('DRAFT PASS')
+    tap(root,':id/totry:
+    test()
+finally:
+    (d/'isolate-log.txt').write_text(sh('logcat','-d','-t','600','*:W'))
+    crash=sh('logcat','-b','crash','-d')
+    (d/'flow-crash.txt').write_text(crash)
+    assert 'FATAL EXCEPTION' not in crash and 'Fatal signal' not in crash
+)
+    for address in ['uno@example.test','due@example.test']:
+        sh('input','text',address)
+        sh('input','keyevent','KEYCODE_ENTER')
+        time.sleep(1)
+    root=screen('recipients',2)
+    tap(root,':id/send$|^Sendtry:
+    test()
+finally:
+    (d/'isolate-log.txt').write_text(sh('logcat','-d','-t','600','*:W'))
+    crash=sh('logcat','-b','crash','-d')
+    (d/'flow-crash.txt').write_text(crash)
+    assert 'FATAL EXCEPTION' not in crash and 'Fatal signal' not in crash
+)
+    after=screen('sent',5)
+    assert 'Weekend' in Path('/tmp/fixture-message').read_text(errors='replace')
+    dest=Path('/tmp/fixture-envelope').read_text()
+    assert 'UNO@EXAMPLE.TEST' in dest and 'DUE@EXAMPLE.TEST' in dest, dest
+    record('SMTP TWO RECIPIENTS PASS')
 try:
     test()
 finally:
