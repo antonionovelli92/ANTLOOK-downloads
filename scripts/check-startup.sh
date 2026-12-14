@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 mkdir -p reports
-curl -fsSL --retry 3 https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v0.1.0-alpha04/ANTLOOK-0.1.0-alpha04.apk -o previous.apk
-echo 'fb0a69fef3900fd3ee867f25f380a0ba6bf0f95d9ea4348199158dc8ea73ec19  previous.apk' | sha256sum --check
+curl -fsSL --retry 3 https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.0.0/ANTLOOK-1.0.0.apk -o previous.apk
+echo 'f35ea6df4ff5b01bf182f194978b7f0e6b42018f0cda5cd4620ee8459d35b9cd  previous.apk' | sha256sum --check
 adb install previous.apk | tee reports/previous-install.txt
 adb install -r antlook.apk | tee reports/install.txt
 adb shell dumpsys package it.antlook.app > reports/version.txt
-grep -Fq 'versionName=1.0.0' reports/version.txt
+grep -Fq 'versionName=1.1.0' reports/version.txt
 adb shell cmd package resolve-activity --brief -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d 'msauth://it.antlook.app/kd%2BXSkXN%2FPu63ITpkj8uCXpBXXw%3D' | tee reports/redirect.txt
 grep -Fq 'it.antlook.app/net.openid.appauth.RedirectUriReceiverActivity' reports/redirect.txt
 activity=$(adb shell cmd package resolve-activity --brief it.antlook.app | tail -n 1 | tr -d '\r')
@@ -94,6 +94,22 @@ assert 'AccountOAuthContent' in xml or 'text="Sign in"' in xml, 'Missing Microso
 assert 'text="Password"' not in xml
 PY
     echo "$name: HOTMAIL.IT OAUTH PROMPT PASS" | tee -a reports/results.txt
+  fi
+  if [[ "$name" == expanded ]]; then
+    # Change the active window without killing the app or re-entering the address.
+    for entry in portrait:1856x2160 landscape:2160x1856; do
+      IFS=: read -r pose size <<< "$entry"
+      adb shell wm size "$size"
+      sleep 5
+      adb shell uiautomator dump /sdcard/rotated.xml
+      adb pull /sdcard/rotated.xml "reports/rotate-$pose.xml"
+      adb shell screencap -p /sdcard/rotated.png
+      adb pull /sdcard/rotated.png "reports/rotate-$pose.png"
+      adb logcat -d -b crash > "reports/rotate-$pose-crash.txt"
+      if grep -Eq 'FATAL EXCEPTION|Fatal signal' "reports/rotate-$pose-crash.txt"; then exit 1; fi
+      grep -Eq 'AccountOAuthContent|text="Sign in"' "reports/rotate-$pose.xml"
+      echo "$pose: LIVE RESIZE OAUTH PROMPT PASS" | tee -a reports/results.txt
+    done
   fi
   echo "$name: STARTUP AND ACCOUNT SCREEN PASS" | tee -a reports/results.txt
 done
