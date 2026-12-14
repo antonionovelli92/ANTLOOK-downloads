@@ -12,7 +12,7 @@ grep -Fq 'it.antlook.app/net.openid.appauth.RedirectUriReceiverActivity' reports
 activity=$(adb shell cmd package resolve-activity --brief it.antlook.app | tail -n 1 | tr -d '\r')
 [[ "$activity" == */* ]]
 trap 'adb shell wm size reset; adb shell wm density reset' EXIT
-for scenario in phone:1080x2340:420 phone-landscape:2340x1080:420 expanded:2160x1856:420 expanded-portrait:1856x2160:420; do
+for scenario in phone:1248x1972:440 phone-landscape:1972x1248:440 expanded:2448x1848:440 expanded-portrait:1848x2448:440; do
   IFS=: read -r name size density <<< "$scenario"
   adb shell am force-stop it.antlook.app
   adb shell wm size "$size"
@@ -97,7 +97,7 @@ PY
   fi
   if [[ "$name" == expanded ]]; then
     # Change the active window without killing the app or re-entering the address.
-    for entry in portrait:1856x2160 landscape:2160x1856; do
+    for entry in portrait:1848x2448 landscape:2448x1848; do
       IFS=: read -r pose size <<< "$entry"
       adb shell wm size "$size"
       sleep 5
