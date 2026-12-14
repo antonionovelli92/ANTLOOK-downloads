@@ -8,19 +8,17 @@ on:
 permissions:
   contents: read
 jobs:
-  startup:
+  candidate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    permissions:
+      contents: write # GitHub requires push rights to read draft assets. No publishing.
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        with:
-          persist-credentials: false
       - name: Check signed candidate before publication
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/releases" --jq '.[] | select(.tag_name == "v1.4.0") | .assets[] | [.name, .id] | @tsv' > /tmp/antlook-assets
+          gh api "repos/$GITHUB_REPOSITORY/releases" --jq '.[] | select(.tag_name == "v1.4.0" or (.draft and (.name | startswith("ANTLOOK 1.4.0 ")))) | .assets[] | [.name, .id] | @tsv' > /tmp/antlook-assets
           asset() {
             local id
             id=$(awk -v file="$1" '$1==file {print $2}' /tmp/antlook-assets)
@@ -31,6 +29,27 @@ jobs:
           asset ANTLOOK-1.4.0-sorgenti.zip sources.zip
           echo 'd8cd7be08ee38896a6783626209984257e0f8bd57612130dc0cde55a668ad371  antlook.apk' | sha256sum --check
           echo '8d7791550188e8925374cdb16c966be3dedf0ca89dab3f79037aa23c91021da6  sources.zip' | sha256sum --check
+      - uses: actions/cache/save@v4
+        with:
+          key: antlook-signed-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            antlook.apk
+            sources.zip
+  startup:
+    needs: candidate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@v4
+        with:
+          fail-on-cache-miss: true
+          key: antlook-signed-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            antlook.apk
+            sources.zip
       - name: Build isolated Android Keystore check from published sources
         run: bash scripts/build-vault-check.sh
       - name: Enable emulator KVM on disposable runner
