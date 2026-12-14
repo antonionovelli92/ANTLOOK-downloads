@@ -1,10 +1,17 @@
 # ANTLOOK · Android
 
-[Scarica ANTLOOK 1.1.0 per Android](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.1.0/ANTLOOK-1.1.0.apk)
+[Scarica ANTLOOK 1.1.1 per Android](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.1.1/ANTLOOK-1.1.1.apk)
 
-L’APK aggiorna 1.0.0 mantenendo la stessa firma. Per Hotmail e Outlook inserisci l’indirizzo completo, tocca Successivo e poi Accedi. Completa il login sulla pagina Microsoft. Controlla che l’accesso IMAP sia attivo in [Outlook.com](https://support.microsoft.com/it-it/outlook/pop-imap-and-smtp-settings-for-outlook-com).
+L’APK aggiorna 1.0.0 o 1.1.0 mantenendo la stessa firma. Per Hotmail e Outlook inserisci l’indirizzo completo, tocca Successivo e poi Accedi. Completa il login sulla pagina Microsoft. Controlla che l’accesso IMAP sia attivo in [Outlook.com](https://support.microsoft.com/it-it/outlook/pop-imap-and-smtp-settings-for-outlook-com).
 
-## 1.1.0 · Scrittura e notifiche
+## 1.1.1 · Sicurezza e interfaccia
+
+- Su Android le autorizzazioni OAuth e le password dei server di posta vengono protette con AES-GCM e una chiave in Android Keystore. Al primo avvio ANTLOOK aggiorna i dati già presenti in una transazione. Se la chiave è indisponibile durante la conversione, conserva lo stato precedente e riprova al caricamento successivo.
+- Le email, gli allegati e gli indirizzi restano nello spazio privato dell’app. La cifratura aggiuntiva riguarda le credenziali. Il backup automatico e la copia diretta dei dati dell’app su un altro telefono sono esclusi. Se cambi dispositivo o perdi la chiave può essere necessario accedere di nuovo. Verifica che le bozze e la posta importanti siano sincronizzate prima di cambiare telefono o rimuovere l’app.
+- Le connessioni gestite dalla configurazione di rete Android richiedono HTTPS e certificati di sistema. Alcune immagini esterne HTTP potrebbero non comparire. Le immagini remote HTTPS possono segnalare l’apertura. Puoi disabilitarle nelle impostazioni dell’account.
+- Il pulsante con i tre puntini orizzontali è centrato e reagisce alla pressione. Le impostazioni usano icone allineate, righe con angoli arrotondati e divisori più tenui.
+
+## Scrittura e notifiche
 
 - Su uno schermo largo almeno 600 dp il messaggio si apre accanto all’elenco per impostazione predefinita. Con il Fold in verticale trovi i comandi in basso. Ruotandolo in orizzontale, se c’è spazio, li trovi a destra.
 - Tocca la freccia di risposta per scegliere Rispondi, Rispondi a tutti quando disponibile o Inoltra. Su uno schermo ampio scrivi in una scheda centrata. Puoi chiudere una risposta vuota senza avvisi.
@@ -42,6 +49,6 @@ Da Android 12 con accelerazione hardware la sfocatura dietro la barra di ricerca
 
 Accesso e lettura confermati su Hotmail nella versione precedente. La consegna a schermo spento e l’invio vanno verificati sul dispositivo. L’accesso Google resta da configurare.
 
-[APK, checksum e archivio completo dei sorgenti](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/tag/v1.1.0)
+[APK, checksum e archivio completo dei sorgenti](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/tag/v1.1.1)
 
-Basato su Thunderbird Android e K-9 Mail. Le licenze sono incluse nel file ANTLOOK-1.1.0-sorgenti.zip.
+Basato su Thunderbird Android e K-9 Mail. Le licenze sono incluse nel file ANTLOOK-1.1.1-sorgenti.zip.

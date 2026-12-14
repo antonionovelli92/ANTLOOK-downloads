@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 mkdir -p reports
-curl -fsSL --retry 3 https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.0.0/ANTLOOK-1.0.0.apk -o previous.apk
-echo 'f35ea6df4ff5b01bf182f194978b7f0e6b42018f0cda5cd4620ee8459d35b9cd  previous.apk' | sha256sum --check
+curl -fsSL --retry 3 https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.1.0/ANTLOOK-1.1.0.apk -o previous.apk
+echo 'bbb304d2f9335e0efddc86f096a6ddbc376c33cf71f17e29b2330c5c1de59dd6  previous.apk' | sha256sum --check
 adb install previous.apk | tee reports/previous-install.txt
 adb install -r antlook.apk | tee reports/install.txt
 adb shell dumpsys package it.antlook.app > reports/version.txt
-grep -Fq 'versionName=1.1.0' reports/version.txt
+grep -Fq 'versionName=1.1.1' reports/version.txt
 adb shell cmd package resolve-activity --brief -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d 'msauth://it.antlook.app/kd%2BXSkXN%2FPu63ITpkj8uCXpBXXw%3D' | tee reports/redirect.txt
 grep -Fq 'it.antlook.app/net.openid.appauth.RedirectUriReceiverActivity' reports/redirect.txt
 activity=$(adb shell cmd package resolve-activity --brief it.antlook.app | tail -n 1 | tr -d '\r')
@@ -113,3 +113,12 @@ PY
   fi
   echo "$name: STARTUP AND ACCOUNT SCREEN PASS" | tee -a reports/results.txt
 done
+
+adb install vault-test.apk
+for mode in save restore; do
+  adb shell am force-stop it.antlook.testvault
+  adb shell am instrument -w -e mode "$mode" it.antlook.testvault/com.fsck.k9.preferences.VaultCheck | tee "reports/keystore-$mode.txt"
+  grep -Fq "ANDROID_KEYSTORE_PASS_$mode" "reports/keystore-$mode.txt"
+  echo "Android Keystore $mode PASS" | tee -a reports/results.txt
+done
+adb uninstall it.antlook.testvault

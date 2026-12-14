@@ -17,8 +17,10 @@ jobs:
           persist-credentials: false
       - name: Download exact release APK
         run: |
-          curl --fail --location --retry 3 -o antlook.apk https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.1.0/ANTLOOK-1.1.0.apk
-          echo 'bbb304d2f9335e0efddc86f096a6ddbc376c33cf71f17e29b2330c5c1de59dd6  antlook.apk' | sha256sum --check
+          curl --fail --location --retry 3 -o antlook.apk https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.1.1/ANTLOOK-1.1.1.apk
+          echo 'e589fe947137c2773a3e8d9d754c7b6383505d6ab7bce8ccbb233f92548419e2  antlook.apk' | sha256sum --check
+      - name: Build isolated Android Keystore check from published sources
+        run: bash scripts/build-vault-check.sh
       - name: Enable emulator KVM on disposable runner
         run: |
           sudo chmod 666 /dev/kvm
