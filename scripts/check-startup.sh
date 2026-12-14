@@ -38,10 +38,13 @@ root = ET.parse(f"reports/{name}-ui.xml")
 button = None
 for attempt in range(5):
     button = next((node for node in root.iter("node") if node.get("resource-id") == "onboarding_welcome_start_button"), None)
-    if button is not None:
-        break
     frame = next(root.iter("node"))
     x0, y0, width, height = map(int, re.findall(r"\d+", frame.get("bounds")))
+    if button is not None:
+        _, top, _, bottom = map(int, re.findall(r"\d+", button.get("bounds")))
+        if top > 0 and bottom < height * 0.9:
+            break
+        button = None
     subprocess.run(["adb", "shell", "input", "swipe", str(width//2), str(height*4//5), str(width//2), str(height//5), "500"], check=True)
     time.sleep(1)
     subprocess.run(["adb", "shell", "uiautomator", "dump", "/sdcard/antlook-ui.xml"], check=True)
