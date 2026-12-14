@@ -137,27 +137,13 @@ def test():
     root=screen('restored',4)
     assert find(root,'Weekend') is not None and find(root,'Promemoria') is not None
     record('DRAFT PASS')
-    tap(root,':id/totry:
-    test()
-finally:
-    (d/'isolate-log.txt').write_text(sh('logcat','-d','-t','600','*:W'))
-    crash=sh('logcat','-b','crash','-d')
-    (d/'flow-crash.txt').write_text(crash)
-    assert 'FATAL EXCEPTION' not in crash and 'Fatal signal' not in crash
-)
+    tap(root,':id/to$')
     for address in ['uno@example.test','due@example.test']:
         sh('input','text',address)
         sh('input','keyevent','KEYCODE_ENTER')
         time.sleep(1)
     root=screen('recipients',2)
-    tap(root,':id/send$|^Sendtry:
-    test()
-finally:
-    (d/'isolate-log.txt').write_text(sh('logcat','-d','-t','600','*:W'))
-    crash=sh('logcat','-b','crash','-d')
-    (d/'flow-crash.txt').write_text(crash)
-    assert 'FATAL EXCEPTION' not in crash and 'Fatal signal' not in crash
-)
+    tap(root,':id/send$|^Send$')
     after=screen('sent',5)
     assert 'Weekend' in Path('/tmp/fixture-message').read_text(errors='replace')
     dest=Path('/tmp/fixture-envelope').read_text()

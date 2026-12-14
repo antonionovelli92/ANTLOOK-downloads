@@ -1,4 +1,4 @@
-name: Android APK startup & mailbox 02
+name: Android APK startup & mailbox 03
 on:
   push:
     paths:
