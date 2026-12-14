@@ -1,7 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 mkdir -p reports
+curl -fsSL --retry 3 https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v0.1.0-alpha02/ANTLOOK-0.1.0-alpha02.apk -o previous.apk
+echo '21e62cf206a86a6eee79b762a5daf913e2759695ff0bcec85927dd1d1efa5dd9  previous.apk' | sha256sum --check
+adb install previous.apk | tee reports/previous-install.txt
 adb install -r antlook.apk | tee reports/install.txt
+adb shell dumpsys package it.antlook.app > reports/version.txt
+grep -Fq 'versionName=0.1.0-alpha03' reports/version.txt
+adb shell cmd package resolve-activity --brief -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d 'msauth://it.antlook.app/kd%2BXSkXN%2FPu63ITpkj8uCXpBXXw%3D' | tee reports/redirect.txt
+grep -Fq 'it.antlook.app/net.openid.appauth.RedirectUriReceiverActivity' reports/redirect.txt
 activity=$(adb shell cmd package resolve-activity --brief it.antlook.app | tail -n 1 | tr -d '\r')
 [[ "$activity" == */* ]]
 trap 'adb shell wm size reset; adb shell wm density reset' EXIT
@@ -21,7 +28,7 @@ for scenario in phone:1080x2340:420 phone-landscape:2340x1080:420 expanded:2160x
   adb shell uiautomator dump /sdcard/antlook-ui.xml
   adb pull /sdcard/antlook-ui.xml "reports/$name-ui.xml"
   grep -q 'Status: ok' "reports/$name-launch.txt"
-  ! grep -Eq 'FATAL EXCEPTION|Fatal signal' "reports/$name-crash.txt"
+  if grep -Eq 'FATAL EXCEPTION|Fatal signal' "reports/$name-crash.txt"; then exit 1; fi
   grep -Eq 'ResumedActivity[:=].*it.antlook.app' "reports/$name-activities.txt"
   grep -q 'it.antlook.app' "reports/$name-ui.xml"
   python3 - "$name" <<'PY'
@@ -51,7 +58,39 @@ PY
   adb shell screencap -p /sdcard/antlook-account.png
   adb pull /sdcard/antlook-account.png "reports/$name-account.png"
   adb logcat -d -b crash > "reports/$name-crash.txt"
-  ! grep -Eq 'FATAL EXCEPTION|Fatal signal' "reports/$name-crash.txt"
+  if grep -Eq 'FATAL EXCEPTION|Fatal signal' "reports/$name-crash.txt"; then exit 1; fi
   grep -q 'AccountAutoDiscoveryContent' "reports/$name-account.xml"
+  if [[ "$name" == phone || "$name" == expanded ]]; then
+    python3 - "$name" <<'PY'
+import re, subprocess, sys, time, xml.etree.ElementTree as ET
+name = sys.argv[1]
+def adb(*args):
+    subprocess.run(["adb",*args],check=True)
+def tap(root, key):
+    node = next(n for n in root.iter("node") if n.get("resource-id") == key)
+    left, top, right, bottom = map(int,re.findall(r"\d+",node.get("bounds")))
+    adb("shell","input","tap",str((left+right)//2),str((top+bottom)//2))
+root=ET.parse(f"reports/{name}-account.xml")
+tap(root,"account_setup_email_address_input")
+time.sleep(1)
+adb("shell","input","text","antlook.test@hotmail.it")
+time.sleep(1)
+adb("shell","input","keyevent","KEYCODE_BACK")
+time.sleep(1)
+adb("shell","uiautomator","dump","/sdcard/input.xml")
+adb("pull","/sdcard/input.xml",f"reports/{name}-input.xml")
+form=ET.parse(f"reports/{name}-input.xml")
+tap(form,"account_setup_next_button")
+time.sleep(4)
+adb("shell","uiautomator","dump","/sdcard/oauth.xml")
+adb("pull","/sdcard/oauth.xml",f"reports/{name}-oauth.xml")
+adb("shell","screencap","-p","/sdcard/oauth.png")
+adb("pull","/sdcard/oauth.png",f"reports/{name}-oauth.png")
+xml=open(f"reports/{name}-oauth.xml").read()
+assert 'AccountOAuthContent' in xml or 'text="Sign in"' in xml, 'Missing Microsoft sign-in prompt'
+assert 'text="Password"' not in xml
+PY
+    echo "$name: HOTMAIL.IT OAUTH PROMPT PASS" | tee -a reports/results.txt
+  fi
   echo "$name: STARTUP AND ACCOUNT SCREEN PASS" | tee -a reports/results.txt
 done
