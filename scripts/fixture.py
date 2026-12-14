@@ -82,6 +82,9 @@ def test():
         root=screen('closed-sync',9)
     assert find(root,'Programma numero') is not None,'No test mail'
     record('IMAP PASS')
+    assert all(find(root,'^'+name+'$') is not None for name in ['Netflix','Samsung','NBA']), 'Missing branded senders'
+    assert find(root,'lid=example|cid=sport') is None, 'Tracking shown in mailbox'
+    record('SENDERS PASS')
     if 'gestures' in sys.argv:
         tap(root,'^Filter messages,')
         filtered=screen('filtered',2)
@@ -116,6 +119,12 @@ def test():
         y=xy(find(root,'Programma numero'))[1]
         sh('input','swipe',175,y,539,y,430)
         screen('swipe-right')
+        sh('input','tap',334,y)
+        shortcuts=screen('quick-reminder')
+        assert find(shortcuts,'Scegli data e ora|Later|Tonight|Stasera') is not None, 'Right tray did not open reminder'
+        sh('input','keyevent','BACK')
+        time.sleep(1)
+        record('QUICK REMINDER PASS')
         sh('input','swipe',380,1400,375,860,510)
         sh('input','swipe',380,680,385,1320,530)
         root=screen('swipe-reset')
@@ -137,6 +146,13 @@ def test():
             stop()
             launch()
             root=screen('list-reload')
+        x,y=xy(find(root,'Programma numero 02'))
+        sh('input','swipe',x,y,x,y,830)
+        more=screen('brand-actions')
+        tap(more,'^Forward$|^Inoltra$')
+        forwarding=screen('forward',4)
+        assert find(forwarding,'Programma numero 02') is not None and find(forwarding,':id/to$') is not None
+        record('FORWARD EDITOR PASS')
         record('GESTURES PASS')
         return
     tap(root,'Programma numero')

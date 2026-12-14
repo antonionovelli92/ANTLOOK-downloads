@@ -17,11 +17,13 @@ import time,os
 for i in range(25):
     m=EmailMessage()
     m["From"]=("Anna Rossi" if i%2 else "Luca Neri")+" <mittente@example.test>"
+    brands={2:"Netflix <test@members.netflix.com>",3:"Samsung <test@m1.email.samsung.com>",4:"NBA <test@email.nba.com>"}
+    if i in brands:m.replace_header("From",brands[i])
     m["To"]="prova@example.test"
     m["Subject"]="Programma numero %02d"%i
     m["Date"]=formatdate(time.time()-60*i)
     m["Message-ID"]="<mail%d@example.test>"%i
-    m.set_content("Ciao Ada, ci vediamo sabato alle 10? Ti mando il programma della giornata. A presto!")
+    m.set_content("Incontro sabato ( ? lid=example&cid=sport:news:mail ) ( ?lid=two&cid=sport ) alle 10" if i==4 else "Ciao Ada, ci vediamo sabato alle 10? Ti mando il programma della giornata. A presto!")
     m.add_alternative("<h2>Programma della giornata</h2><p>Ciao Ada, ci vediamo sabato alle 10?</p>"+"<p>Appuntamento con il gruppo in centro.</p>"*16,subtype='html')
     p=Path('/tmp/mailtest/data/Maildir/cur')/(str(1700000100-i)+'.test:2,'+('S' if i%2 else ''))
     p.write_bytes(m.as_bytes())
