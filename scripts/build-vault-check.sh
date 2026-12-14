@@ -5,9 +5,8 @@ cd "$tmpdir"
 sdk="$ANDROID_HOME"
 bt=$(find "$sdk/build-tools" -mindepth 1 -maxdepth 1 -type d | grep -E '/[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
 jar=$(find "$sdk/platforms" -name android.jar | grep -E '/android-[0-9]+/android.jar$' | sort -V | tail -1)
-curl -fsSL --retry 3 'https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.3.0/ANTLOOK-1.3.0-sorgenti.zip' -o sources.zip
-echo '189917d7523b7cc2c3d42944f8787a74971d403f8c0524d2d21ac6661a1bb694  sources.zip' | sha256sum --check
-unzip -p sources.zip 'ANTLOOK-1.3.0/legacy/storage/src/main/java/com/fsck/k9/preferences/MailCredentialProtector.kt' > MailCredentialProtector.kt
+cp "$GITHUB_WORKSPACE/sources.zip" sources.zip
+unzip -p sources.zip 'ANTLOOK-1.4.0/legacy/storage/src/main/java/com/fsck/k9/preferences/MailCredentialProtector.kt' > MailCredentialProtector.kt
 cat > AndroidManifest.xml <<'XML'
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="it.antlook.testvault">
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36" />
