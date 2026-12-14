@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Runs only on an ephemeral Actions emulator with a synthetic mailbox."""
+import os,subprocess,re,json,time,sys,xml.etree.ElementTree as ET
+from pathlib import Path
+assert os.getenv('GITHUB_ACTIONS')=='true'
+def adb(*args,**kw):
+    return subprocess.check_output(['adb',*map(str,args)],timeout=45,**kw).decode().strip()
+def sh(*args):return adb('shell',*args)
+pkg='it.antlook.app'
+assert sh('getprop','ro.kernel.qemu')=='1' and adb('get-serialno').startswith('emulator-')
+a=sh('cmd','package','resolve-activity','--brief',pkg).splitlines()[-1]
+assert a.startswith(pkg+'/')
+d=Path('reports')
+d.mkdir(exist_ok=True)
+def record(msg):
+    print(msg,flush=True)
+    with (d/'flow.txt').open('a') as f:f.write(msg+'\n')
+def stop():sh('am','force-stop',pkg)
+def launch():sh('am','start','-W','-a','android.intent.action.MAIN','-c','android.intent.category.LAUNCHER','-n',a);time.sleep(4)
+def screen(n,delay=1):
+    time.sleep(delay)
+    sh('screencap','-p','/sdcard/flow.png')
+    adb('pull','/sdcard/flow.png',str(d/(n+'.png')))
+    for attempt in range(3):
+        try:
+            assert 'dumped' in sh('uiautomator','dump','/sdcard/state.xml')
+            xml=adb('exec-out','cat','/sdcard/state.xml')
+            (d/(n+'.xml')).write_text(xml)
+            root=ET.fromstring(xml)
+            record(n+' '+str([x.get('text')[:40] for x in root.iter('node') if x.get('text')][:10]))
+            return root
+        except (AssertionError,ET.ParseError):time.sleep(1)
+    raise RuntimeError(n+' View hierarchy unavailable')
+def find(root,pattern):
+    return next((x for x in root.iter('node') if any(re.search(pattern,x.get(k,''),re.I) for k in ('resource-id','text','content-desc'))),None)
+def xy(node):
+    x,y,r,b=map(int,re.findall(r'\d+',node.get('bounds')))
+    return (x+r)//2,(y+b)//2
+def tap(root,pattern):
+    node=find(root,pattern)
+    assert node is not None, pattern
+    sh('input','tap',*xy(node))
+def resize(w,h,night):
+    sh('wm','size',str(w)+'x'+str(h));sh('wm','density',420);sh('cmd','uimode','night',night);time.sleep(3)
+def test():
+    resize(1080,2340,'no')
+    launch()
+    stop()
+    adb('root');adb('wait-for-device')
+    assert sh('id','-u')=='0'
+    adb('reverse','tcp:1143','tcp:1143')
+    adb('reverse','tcp:1025','tcp:1025')
+    sh('pm','grant',pkg,'android.permission.POST_NOTIFICATIONS')
+    db='/data/data/'+pkg+'/databases/'
+    uid='88ed0440-9bb4-4c96-8e98-1cadaf15000a'
+    def sql(name,s):
+        return adb('shell','sqlite3',db+name,input=('.bail on\n'+s+'\n').encode())
+    def prefs(p):
+        sql('preferences_storage','BEGIN;\n'+''.join("INSERT OR REPLACE INTO preferences_storage(primkey,value) VALUES ('%s','%s');\n"%(k if k=='accountUuids' else uid+'.'+k,v) for k,v in p.items())+'COMMIT;')
+    assert not sql('preferences_storage',"SELECT value FROM preferences_storage WHERE primkey='accountUuids';")
+    def server(protocol,port):
+        return json.dumps(dict(type=protocol,host='127.0.0.1',port=port,connectionSecurity='NONE',authenticationType='PLAIN',username='prova@example.test',password='fixture',clientCertificateAlias=None))
+    prefs({'accountUuids':uid,'description':'Posta di prova','email.0':'prova@example.test','name.0':'Ada','description.0':'Ada','accountNumber':0,'incomingServerSettings':server('imap',1143),'outgoingServerSettings':server('smtp',1025),'enabled':'true','displayCount':50,'automaticCheckIntervalMinutes':15})
+    sh('logcat','-c')
+    launch()
+    screen('first',3)
+    stop()
+    name=uid+'.db'
+    assert sh('test -f '+db+name+' && echo ok')=='ok'
+    record(sql(name,'SELECT id,type,name FROM folders;'))
+    folderIds={}
+    for i,typ in enumerate(['inbox','drafts','sent','trash','archive','spam']):
+        path={'inbox':'INBOX','spam':'Junk'}.get(typ,typ.title())
+        sql(name,"INSERT INTO folders (id,account_id,name,server_id,type,local_only,visible_limit,integrate,top_group,sync_enabled,visible,notifications_enabled) SELECT %d,'%s','%s','%s','%s',0,50,1,1,1,1,1 WHERE NOT EXISTS (SELECT 1 FROM folders WHERE server_id='%s');"%(100+i,uid,path,path,typ,path))
+        folderIds[typ+'FolderId']=int(sql(name,"SELECT id FROM folders WHERE server_id='%s' LIMIT 1;"%path))
+    folderIds['autoExpandFolderId']=folderIds['inboxFolderId']
+    prefs(folderIds)
+    launch()
+    root=screen('closed-inbox')
+    if find(root,'Programma numero') is None:
+        sh('input','swipe',510,500,510,1900,650)
+        root=screen('closed-sync',9)
+    assert find(root,'Programma numero') is not None,'No test mail'
+    record('IMAP PASS')
+    tap(root,'Programma numero')
+    root=screen('closed-reader',3)
+    for n,w,h,mode in [('open',2160,1856,'yes'),('vertical',1856,2160,'no'),('closed',1080,2340,'yes')]:
+        resize(w,h,mode)
+        root=screen(n+'-reading',2)
+        assert find(root,'Programma numero|Programma della giornata') is not None
+    sh('input','keyevent','BACK')
+    root=screen('back-inbox')
+    if find(root,'Programma numero') is None:
+        launch()
+        root=screen('return-inbox')
+    tap(root,'^Compose$|^Componi$|^Scrivi$|^Nuovo messaggio$')
+    root=screen('compose',3)
+    tap(root,':id/subject$')
+    sh('input','text','Weekend')
+    root=screen('subject')
+    tap(root,':id/message_content$')
+    sh('input','text','Promemoria')
+    root=screen('body')
+    resize(2160,1856,'yes')
+    root=screen('opened-composer',2)
+    assert find(root,'Weekend') is not None and find(root,'Promemoria') is not None
+    tap(root,':id/mail_minimize_tool$')
+    root=screen('draft',5)
+    tap(root,'Weekend')
+    root=screen('restored',4)
+    assert find(root,'Weekend') is not None and find(root,'Promemoria') is not None
+    record('DRAFT PASS')
+try:
+    test()
+finally:
+    (d/'isolate-log.txt').write_text(sh('logcat','-d','-t','600','*:W'))
+    crash=sh('logcat','-b','crash','-d')
+    (d/'flow-crash.txt').write_text(crash)
+    assert 'FATAL EXCEPTION' not in crash and 'Fatal signal' not in crash
