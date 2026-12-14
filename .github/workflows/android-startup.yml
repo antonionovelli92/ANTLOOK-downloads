@@ -27,8 +27,8 @@ jobs:
           }
           asset ANTLOOK-1.4.0.apk antlook.apk
           asset ANTLOOK-1.4.0-sorgenti.zip sources.zip
-          echo '5143ea94f309159d223c3aa99d47584584f293af48b9d4bd51060126ced871a7  antlook.apk' | sha256sum --check
-          echo 'ab7533132f80dbfc976f421dbca3462b1e0772e870cab69b041fca282fed61dd  sources.zip' | sha256sum --check
+          echo 'e37530d7d4ec85447201947f1ad94cd209563066d621439e107ec1cf2fb39650  antlook.apk' | sha256sum --check
+          echo '50dbf555a1ef7f9799f7679066b17618619067ea76e24e5661667d612743df92  sources.zip' | sha256sum --check
       - uses: actions/cache/save@v4
         with:
           key: antlook-signed-${{ github.run_id }}-${{ github.run_attempt }}

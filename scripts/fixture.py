@@ -19,14 +19,14 @@ def stop():sh('am','force-stop',pkg)
 def launch():sh('am','start','-W','-a','android.intent.action.MAIN','-c','android.intent.category.LAUNCHER','-n',a);time.sleep(4)
 def screen(n,delay=1):
     time.sleep(delay)
-    sh('screencap','-p','/sdcard/flow.png')
-    adb('pull','/sdcard/flow.png',str(d/(n+'.png')))
     for attempt in range(3):
         try:
             assert 'dumped' in sh('uiautomator','dump','/sdcard/state.xml')
             xml=adb('exec-out','cat','/sdcard/state.xml')
             (d/(n+'.xml')).write_text(xml)
             root=ET.fromstring(xml)
+            sh('screencap','-p','/sdcard/flow.png')
+            adb('pull','/sdcard/flow.png',str(d/(n+'.png')))
             record(n+' '+str([x.get('text')[:40] for x in root.iter('node') if x.get('text')][:10]))
             return root
         except (AssertionError,ET.ParseError):time.sleep(1)
@@ -196,11 +196,15 @@ def test():
     assert find(root,'Weekend') is not None and find(root,'Promemoria') is not None
     record('DRAFT PASS')
     tap(root,':id/to$')
-    for address in ['uno@example.test','due@example.test']:
+    addresses=['uno@example.test','due@example.test']
+    for i,address in enumerate(addresses):
         sh('input','text',address)
+        typed=screen('typed-'+str(i))
+        assert address in find(typed,':id/to$').get('text',''), 'Input not delivered'
         sh('input','keyevent','KEYCODE_ENTER')
-        time.sleep(1)
-    root=screen('recipients',2)
+        root=screen('first-chip' if i==0 else 'recipients',2)
+        displayed=find(root,':id/to$').get('text','').replace(' ','').rstrip(',')
+        assert displayed==','.join(addresses[:i+1]), 'Unexpected recipients before sending: '+displayed
     tap(root,':id/send$|^Send$')
     after=screen('sent',5)
     for i in range(12):
