@@ -17,8 +17,8 @@ jobs:
           persist-credentials: false
       - name: Download exact release APK
         run: |
-          curl --fail --location --retry 3 -o antlook.apk https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v0.1.0-alpha03/ANTLOOK-0.1.0-alpha03.apk
-          echo '234d0658e0ea37f3597f5d911da287b9568ff70f55c7b0fa12c379d50d2c0d8a  antlook.apk' | sha256sum --check
+          curl --fail --location --retry 3 -o antlook.apk https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v0.1.0-alpha04/ANTLOOK-0.1.0-alpha04.apk
+          echo 'fb0a69fef3900fd3ee867f25f380a0ba6bf0f95d9ea4348199158dc8ea73ec19  antlook.apk' | sha256sum --check
       - name: Enable emulator KVM on disposable runner
         run: |
           sudo chmod 666 /dev/kvm
