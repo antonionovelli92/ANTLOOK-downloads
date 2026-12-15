@@ -25,6 +25,14 @@ def screen(n,delay=1):
             xml=adb('exec-out','cat','/sdcard/state.xml')
             (d/(n+'.xml')).write_text(xml)
             root=ET.fromstring(xml)
+            # Ignore only the emulator launcher's own startup dialog. An application ANR must fail.
+            if any(n.get('package')=='android' and n.get('text','').startswith('Pixel Launcher isn') for n in root.iter('node')):
+                wait=find(root,'^Wait$')
+                if wait is not None:
+                    record('Emulator launcher blocked the screen. Waiting for launcher.')
+                    sh('input','tap',*xy(wait))
+                    time.sleep(3)
+                    continue
             sh('screencap','-p','/sdcard/flow.png')
             adb('pull','/sdcard/flow.png',str(d/(n+'.png')))
             record(n+' '+str([x.get('text')[:40] for x in root.iter('node') if x.get('text')][:10]))
@@ -94,7 +102,7 @@ def test():
     folderIds['autoExpandFolderId']=folderIds['inboxFolderId']
     prefs(folderIds)
     launch()
-    root=screen('closed-inbox')
+    root=screen('closed-inbox',3)
     if find(root,'Programma numero') is None:
         sh('input','swipe',510,500,510,1650,650)
         root=screen('closed-sync',9)

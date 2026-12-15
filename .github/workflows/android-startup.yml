@@ -1,4 +1,4 @@
-name: ANTLOOK 1.7.0 • Verifica del campo attivo dopo l’apertura della tastiera
+name: ANTLOOK 1.7.0 • Android 36 • Fold e notifiche
 on:
   push:
     branches: [main]
@@ -40,7 +40,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [editing]
+        suite: [startup, mail, gestures, files, editing, upgrade]
     needs: candidate
     runs-on: ubuntu-24.04
     timeout-minutes: 25
