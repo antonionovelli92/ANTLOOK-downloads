@@ -1,8 +1,19 @@
 # ANTLOOK · Android
 
-[Scarica ANTLOOK 1.5.0 per Android](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.5.0/ANTLOOK-1.5.0.apk)
+[Scarica ANTLOOK 1.6.0 per Android](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.6.0/ANTLOOK-1.6.0.apk)
 
-L’APK aggiorna 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.3.0 e 1.4.0 mantenendo la stessa firma. Per Hotmail e Outlook inserisci l’indirizzo completo, tocca Successivo e poi Accedi. Completa il login sulla pagina Microsoft. Controlla che l’accesso IMAP sia attivo in [Outlook.com](https://support.microsoft.com/it-it/outlook/pop-imap-and-smtp-settings-for-outlook-com).
+L’APK aggiorna 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.3.0, 1.4.0 e 1.5.0 mantenendo la stessa firma. Per Hotmail e Outlook inserisci l’indirizzo completo, tocca Successivo e poi Accedi. Completa il login sulla pagina Microsoft. Controlla che l’accesso IMAP sia attivo in [Outlook.com](https://support.microsoft.com/it-it/outlook/pop-imap-and-smtp-settings-for-outlook-com).
+
+## 1.6.0 · Lettura e gesti sul Fold
+
+- Nel pannello sinistro puoi riprendere lo scorrimento laterale a metà. Un piccolo movimento in diagonale è tollerato anche sulla prima riga. L’ordine iniziale segue la data visibile della mail, dalla più recente.
+- Il titolo sfuma prima del bordo superiore. Su Android 13 e successivi i pannelli usano la rifrazione dello sfondo con uno shader, senza salvare immagini della posta.
+- **Riassumi** sceglie fino a tre passaggi del testo, privilegiando appuntamenti e scadenze. Le mail con sole immagini richiedono comunque la lettura dell’originale. **Traduci in italiano** traduce dall’inglese nel lettore fino a 24.000 caratteri del testo estratto. Se manca il traduttore di sistema, [ML Kit](https://developers.google.com/ml-kit/language/translation/android) scarica il modello alla prima richiesta. Il testo viene elaborato sul dispositivo. [Google descrive qui i dati tecnici raccolti](https://developers.google.com/ml-kit/terms). Questa versione incorpora anche il componente Google ML Kit e le attribuzioni ufficiali di Google Translate.
+- La ricerca vocale chiede il microfono solo al tocco. Preferisce il riconoscimento sul dispositivo. Dove manca usa il servizio vocale configurato in Android, che potrebbe elaborare la voce online.
+- La rubrica ha la precedenza. **Aggiorna i loghi**, nelle impostazioni dell’elenco messaggi, è attivo per impostazione predefinita. ANTLOOK controlla le icone dei marchi riconosciuti sui rispettivi siti via HTTPS, senza inviare il tuo indirizzo o il testo della mail. I siti vedono l’IP. Il controllo avviene quando l’immagine viene richiesta, dopo sette giorni o, in caso di errore, dopo almeno dodici ore. Il logo può cambiare alla successiva visualizzazione. Rimangono disponibili simboli locali e iniziali. Un logo non verifica l’identità del mittente.
+- Nel menu **Aa** puoi correggere gli spazi o rimuovere i prefissi degli elenchi e delle citazioni. Seleziona un passaggio per limitare la modifica. Tieni premuta la freccia di invio per scegliere data e ora. Per l’invio programmato il telefono deve avere connettività e Android deve consentire l’esecuzione in background.
+
+Verifiche su Android 36 con caselle di prova isolate e dimensioni dello schermo simulate. [Avvio e aggiornamento](https://github.com/antonionovelli92/ANTLOOK-downloads/actions/runs/49494131919/job/152367904725) · [Swipe, lettura, traduzione, bozze e invio](https://github.com/antonionovelli92/ANTLOOK-downloads/actions/runs/49494131919/job/152367904712) · [Filtri e promemoria](https://github.com/antonionovelli92/ANTLOOK-downloads/actions/runs/49494131919/job/152367904689) · [Consegna di file e immagini](https://github.com/antonionovelli92/ANTLOOK-downloads/actions/runs/49494131919/job/152367904674) · [Permesso microfono negato, testo ed eliminazione della bozza](https://github.com/antonionovelli92/ANTLOOK-downloads/actions/runs/49494536725/job/152369274035) · [Apertura allegati e layout destinatari](https://github.com/antonionovelli92/ANTLOOK-downloads/actions/runs/49494536725/job/152369274072).
 
 ## 1.5.0 · Mittenti, gesti e traduzione
 
@@ -34,8 +45,8 @@ L’APK aggiorna 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.3.0 e 1.4.0 mantenendo la stessa 
 - La ricerca evidenzia le parole in mittente, oggetto e anteprima dei messaggi caricati. Tocca il microfono per dettare con il servizio vocale di Android, che può usare la rete. Premi Cerca sulla tastiera per chiudere la tastiera mantenendo i risultati. La freccia accanto al testo avvia la ricerca estesa. In una cartella IMAP compatibile puoi poi cercare sul server.
 - Scorri verso il fondo di una cartella per caricare la pagina successiva. Rimane il comando manuale per proseguire o riprovare. La dimensione della pagina non limita la posta sul server.
 - Trascina verso il basso la testata della scheda di scrittura oppure tocca la freccia in basso per salvare e ridurre una bozza. Tocca il riquadro sotto la barra per riaprirla. Con più bozze, scorri di lato per cambiare scheda oppure tocca il numero per vederle insieme e sceglierne una. La X sulla scheda ridotta toglie la scorciatoia e conserva la bozza. La barra conserva fino a 12 riferimenti per account. Le altre bozze restano nella cartella Bozze.
-- Sui dispositivi compatibili da Android 12 puoi richiedere la traduzione dall’inglese all’italiano dei primi 4.000 caratteri tramite il servizio di traduzione Android. La disponibilità dipende dal dispositivo.
-- Nel menu del messaggio completo, **Passaggi chiave** mostra fino a tre frasi estratte sul telefono. Le regole privilegiano scadenze e appuntamenti e possono tralasciare dettagli. Tocca il riquadro per chiuderlo.
+- **Traduci in italiano** traduce fino a 24.000 caratteri dall’inglese sul dispositivo.
+- Nel menu del messaggio completo, **Riassumi** mostra fino a tre frasi estratte sul telefono. Le regole privilegiano scadenze e appuntamenti e possono tralasciare dettagli. Tocca il riquadro per chiuderlo.
 - La rubrica ha la precedenza sui simboli locali di alcuni domini aziendali. Un simbolo non garantisce l’autenticità del mittente.
 - In **Impostazioni generali → Avviso di servizio**, disattiva solo la categoria di servizio di Android per nascondere “Ricezione attiva”. Le email usano categorie separate. Su Android 14 e successivi, se rimuovi l’avviso con un gesto, i normali cambi di rete non lo ripubblicano durante la stessa sessione. Android può mostrarlo di nuovo quando il servizio riparte.
 
@@ -83,6 +94,6 @@ Da Android 12 con accelerazione hardware la sfocatura dietro la barra di ricerca
 
 La verifica della versione 1.4.0 include [aggiornamento e avvio](https://github.com/antonionovelli92/ANTLOOK-downloads/actions/runs/49388121412/job/152004752546), [gesti e filtri](https://github.com/antonionovelli92/ANTLOOK-downloads/actions/runs/49388121412/job/152004752487) e [posta e bozze](https://github.com/antonionovelli92/ANTLOOK-downloads/actions/runs/49389310610). La prova usa un emulatore Android 36 e una casella IMAP di prova. La consegna a schermo spento e la sincronizzazione con Hotmail vanno verificate sul dispositivo. L’accesso Google resta da configurare.
 
-[APK, checksum e archivio completo dei sorgenti](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/tag/v1.5.0)
+[APK, checksum e archivio completo dei sorgenti](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/tag/v1.6.0)
 
-Basato su Thunderbird Android e K-9 Mail. Le licenze sono incluse nel file ANTLOOK-1.5.0-sorgenti.zip.
+Basato su Thunderbird Android e K-9 Mail. Le licenze sono incluse nel file ANTLOOK-1.6.0-sorgenti.zip.
