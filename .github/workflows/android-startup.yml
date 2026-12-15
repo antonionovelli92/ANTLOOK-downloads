@@ -29,7 +29,7 @@ jobs:
           asset ANTLOOK-1.8.0.apk antlook.apk
           asset ANTLOOK-1.8.0-sorgenti.zip sources.zip
           echo 'b2864915a184bbf13d13ac85941d9d67201244a75742eb32f05bad5ab53c08e0  antlook.apk' | sha256sum --check
-          echo '1988a1fd7fd214b8dcdaab4f286381f6676da95084d0f440c9d6754a0c26dad3  sources.zip' | sha256sum --check
+          echo 'a2a0ffb9d07e694022ec1192fd72e9cb513a173960fb90c93bb5fa53f7dab107  sources.zip' | sha256sum --check
       - uses: actions/cache/save@v4
         with:
           key: antlook-signed-${{ github.run_id }}
@@ -55,6 +55,8 @@ jobs:
           path: |
             antlook.apk
             sources.zip
+      - name: Check test script syntax
+        run: python3 -m py_compile scripts/fixture.py
       - name: Build isolated Android Keystore check
         if: matrix.suite == 'startup'
         run: bash scripts/build-vault-check.sh
