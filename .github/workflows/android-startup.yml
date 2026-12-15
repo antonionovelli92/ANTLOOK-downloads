@@ -27,8 +27,8 @@ jobs:
           }
           asset ANTLOOK-1.5.0.apk antlook.apk
           asset ANTLOOK-1.5.0-sorgenti.zip sources.zip
-          echo '1b48a282a7d66185526de412614b39f91ea77e16bcdea9231c7240e7f400e61c  antlook.apk' | sha256sum --check
-          echo '507d7abdc0191f23bee95ab4b67f78cf95c9243b6149c89ed0e93e771337d1db  sources.zip' | sha256sum --check
+          echo 'b65e3f127ca657a40e48a18c475bac060e97b8246d4f32cbb226564f1518588d  antlook.apk' | sha256sum --check
+          echo '3540f1dc01b16492fea073933ea1ddf5600abf2191a0d386236b35fda4093e3f  sources.zip' | sha256sum --check
       - uses: actions/cache/save@v4
         with:
           key: antlook-signed-${{ github.run_id }}-${{ github.run_attempt }}
@@ -39,7 +39,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [startup]
+        suite: [startup, mail, gestures]
     needs: candidate
     runs-on: ubuntu-24.04
     timeout-minutes: 25
