@@ -211,6 +211,803 @@ def test():
         root=screen('text-draft')
         tap(root,':id/mail_text_tool$')
         tools=screen('text-tools')
+        def check_anchor(before, menu, button, last):
+            top=int(re.findall(r'\d+',find(before,button).get('bounds'))[1])
+            gap=top-xy(find(menu,last))[1]
+            assert 0<gap<180, 'Menu is not directly above editor dock: '+str(gap)
+            record('EDITOR ANCHOR PASS '+last+' gap='+str(gap))
+        check_anchor(root,tools,':id/mail_text_tool
+        fixed=screen('fixed-text',2)
+        assert find(fixed,'^Ciao Ada$') is not None
+        tap(fixed,':id/mail_text_tool$')
+        tools=screen('text-list')
+        tap(tools,'Bulleted list')
+        body=screen('bullets')
+        assert find(body,'• Ciao Ada') is not None
+        record('TEXT TOOLS PASS')
+        tap(body,':id/mail_undo_tool$')
+        undone=screen('undo-text')
+        assert find(undone,'^Ciao Ada$') is not None
+        tap(undone,':id/mail_redo_tool$')
+        body=screen('redo-text')
+        assert find(body,'• Ciao Ada') is not None
+        record('UNDO AND REDO PASS')
+        tap(body,':id/mail_attach_tool$')
+        attach=screen('attachments-menu')
+        assert find(attach,'Attach file|Attach a file') is not None
+        check_anchor(body,attach,':id/mail_attach_tool
+        sh('input','keyevent','BACK')
+        time.sleep(1)
+        area=screen('after-attach-menu')
+        tap(area,':id/mail_photos_tool$')
+        picker=screen('photo-library',4)
+        assert any('photopicker' in n.get('package','').lower() or 'providers.media' in n.get('package','').lower() or 'documentsui' in n.get('package','').lower() for n in picker.iter('node'))
+        sh('input','keyevent','BACK')
+        body=screen('back-from-photos',3)
+        assert find(body,'• Ciao Ada') is not None
+        record('ATTACHMENT MENU AND PHOTO PICKER PASS')
+        minimize(body)
+        root=screen('minimized',6)
+        tap(root,'^Prova$')
+        saved=screen('saved-again',4)
+        assert find(saved,'• Ciao Ada') is not None
+        tap(saved,'^More options$')
+        more=screen('editor-menu')
+        tap(more,'^Delete draft$')
+        confirm=screen('confirm-delete',2)
+        choices=[n for n in confirm.iter('node') if n.get('text')=='Delete draft' and n.get('clickable')=='true']
+        if choices:sh('input','tap',*xy(choices[-1]))
+        inbox=screen('after-delete',6)
+        assert find(inbox,'Programma numero') is not None and find(inbox,'^Prova$') is None
+        assert not Path('/tmp/fixture-envelope').exists()
+        record('DRAFT DELETE PASS')
+        return
+    if 'files' in sys.argv:
+        import email,email.policy,base64
+        sh('am','start','-W','-n','it.antlook.attachmentfixture/.Share')
+        share=screen('share-files',6)
+        assert find(share,'Allegati') is not None
+        tap(share,':id/to$')
+        sh('input','text','file@example.test')
+        sh('input','keyevent','KEYCODE_ENTER')
+        ready=screen('share-addressed',2)
+        tap(ready,':id/send$|^Send$')
+        screen('share-sent',6)
+        for _ in range(20):
+            if Path('/tmp/fixture-envelope').exists():break
+            time.sleep(1)
+        msg=email.message_from_bytes(Path('/tmp/fixture-message').read_bytes(),policy=email.policy.default)
+        assert 'FILE@EXAMPLE.TEST' in Path('/tmp/fixture-envelope').read_text()
+        attached={p.get_filename():p.get_payload(decode=True) for p in msg.walk() if p.get_filename()}
+        assert attached['allegato.txt']==b'Canale di prova',list(attached)
+        assert attached['foto.png']==base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=')
+        assert any(b'https://example.test/agenda' in (p.get_payload(decode=True) or b'') for p in msg.walk())
+        record('SMTP FILE IMAGE AND LINK PASS')
+        return
+    if 'gestures' in sys.argv:
+        tap(root,'^Filter messages,')
+        filtered=screen('filtered',2)
+        assert find(filtered,'Programma numero 00') is not None
+        assert find(filtered,'Programma numero 01') is None, 'Read message in unread filter'
+        tap(filtered,'^Filtered by$')
+        filters=screen('filter-panel')
+        assert find(filters,'^Filters$') is not None
+        sh('input','keyevent','BACK')
+        time.sleep(1)
+        tap(filtered,'^Turn off filters$')
+        root=screen('reset',2)
+        assert find(root,'Programma numero 01') is not None
+        record('FILTER PASS')
+        def subjects(tree):
+            return [v.get('text') for v in tree.iter('node') if v.get('text','').startswith('Programma numero')]
+        before=subjects(root)
+        assert before[1].endswith("01")
+        y=xy(find(root,'Programma numero 01'))[1]
+        sh('input','swipe',125,y,485,y,490)
+        screen('swipe-partial')
+        sh('input','swipe',535,y,1045,y,440)
+        changed=screen('marked-unread',2)
+        assert subjects(changed)[:3]==before[:3], 'Unexpected change to arrival order'
+        assert find(changed,'Unread · 14') is not None, 'Read state unchanged'
+        record('PARTIAL SWIPE AND ARRIVAL ORDER PASS')
+        root=changed
+        y=xy(find(root,'Programma numero'))[1]
+        sh('input','swipe',1070,y,517,y+4,430)
+        screen('swipe-left')
+        sh('input','swipe',400,1330,408,835,510)
+        sh('input','swipe',400,700,400,1280,530)
+        root=screen('after-scroll')
+        y=xy(find(root,'Programma numero'))[1]
+        sh('input','swipe',175,y,539,y,430)
+        screen('swipe-right')
+        sh('input','tap',334,y)
+        shortcuts=screen('quick-reminder')
+        assert find(shortcuts,'Scegli data e ora|Later|Tonight|Stasera') is not None, 'Right tray did not open reminder'
+        sh('input','keyevent','BACK')
+        time.sleep(1)
+        record('QUICK REMINDER PASS')
+        sh('input','swipe',380,1400,375,860,510)
+        sh('input','swipe',380,680,385,1320,530)
+        root=screen('swipe-reset')
+        x,y=xy(find(root,'Programma numero'))
+        sh('input','swipe',x,y,x,y,830)
+        actions=screen('actions')
+        assert find(actions,'Ricordamelo|Remind me') is not None, 'Missing message actions'
+        if find(actions,'Ricordamelo|Remind me') is not None:
+            tap(actions,'Ricordamelo|Remind me')
+            when=screen('remind')
+            if find(when,'più tardi|later|ora e data|data e ora') is not None:
+                tap(when,'più tardi|later|ora e data|data e ora')
+                cal=screen('calendar')
+                assert find(cal,'Ricordamelo|Remind me') is not None, 'Missing date chooser'
+                record('REMINDER CARD PASS')
+        sh('input','keyevent','BACK')
+        root=screen('list-return')
+        if find(root,'Programma numero') is None or find(root,'Ricordamelo|Remind me') is not None:
+            stop()
+            launch()
+            root=screen('list-reload')
+        x,y=xy(find(root,'Programma numero 02'))
+        sh('input','swipe',x,y,x,y,830)
+        more=screen('brand-actions')
+        tap(more,'^Forward$|^Inoltra$')
+        forwarding=screen('forward',4)
+        assert find(forwarding,'Programma numero 02') is not None and find(forwarding,':id/to$') is not None
+        record('FORWARD EDITOR PASS')
+        record('GESTURES PASS')
+        return
+    tap(root,'Programma numero')
+    root=screen('closed-reader',7)
+    assert find(root,':id/mail_language$') is not None, 'Missing English suggestion'
+    def controls(tree):
+        left=find(tree,':id/mail_digest$')
+        right=find(tree,':id/mail_language$')
+        assert left is not None and right is not None
+        a,b=[list(map(int,re.findall(r'\d+',view.get('bounds')))) for view in (left,right)]
+        assert a[1::2]==b[1::2] and a[2]<=b[0],(a,b)
+    controls(root)
+    record('READING BAR ALIGNMENT PASS')
+    tap(root,'^More options$')
+    options=screen('reading-tools')
+    assert find(options,'Translate to Italian') is not None
+    sh('input','keyevent','BACK')
+    time.sleep(1)
+    tap(root,':id/mail_digest$')
+    digest=screen('digest',2)
+    assert 'meeting' in find(digest,':id/mail_excerpt$').get('text','').lower()
+    assert find(digest,':id/mail_overview_label$') is not None
+    assert '×' not in find(digest,':id/mail_excerpt$').get('text','')
+    controls(digest)
+    record('INLINE SUMMARY PASS')
+    tap(digest,':id/mail_digest$')
+    time.sleep(1)
+    tap(root,':id/mail_language$')
+    translated=screen('translation',12)
+    assert find(translated,':id/mail_excerpt$') is not None, 'Translation did not open'
+    for i in range(12):
+        result=find(translated,':id/mail_excerpt$').get('text','')
+        if not re.search(r'Preparing|Translating',result):break
+        translated=screen('translation-progress',5)
+    assert 'Translation options' not in result
+    record('INLINE TRANSLATION '+('MODEL UNAVAILABLE' if re.search('unavailable|Preparing|Translating',result) else 'OUTPUT '+result[:120]))
+    tap(translated,':id/mail_language$')
+    time.sleep(1)
+    for n,w,h,mode in [('open',2448,1848,'yes'),('vertical',1848,2448,'no'),('closed',1248,1972,'yes')]:
+        resize(w,h,mode)
+        root=screen(n+'-reading',2)
+        assert find(root,'Programma numero|Programma della giornata') is not None
+        if n=='open':
+            controls(root)
+            def slots(tree):
+                return [x.get('text') for x in tree.iter('node') if x.get('text','').startswith('Programma numero') and xy(x)[0]<920][:3]
+            order=slots(root)
+            assert order==['Programma numero 00','Programma numero 01','Programma numero 02'],order
+            y=xy(find(root,'Programma numero 01'))[1]
+            sh('input','swipe',115,y,375,y+105,390)
+            screen('open-drift')
+            sh('input','swipe',480,y,815,y+51,420)
+            changed=screen('open-swiped',3)
+            assert slots(changed)==order and find(changed,'unread, Anna Rossi') is not None
+            assert find(changed,':id/mail_language$') is not None
+            tap(changed,'Programma numero 02')
+            nextmail=screen('open-selected',5)
+            assert slots(nextmail)==order and find(nextmail,'unread, Netflix') is None
+            record('OPEN PANE SWIPE DRIFT RESUME AND ORDER PASS')
+    sh('input','keyevent','BACK')
+    root=screen('back-inbox')
+    if find(root,'Programma numero') is None:
+        launch()
+        root=screen('return-inbox')
+    tap(root,'^Compose$|^Componi$|^Scrivi$|^Nuovo messaggio$')
+    root=screen('compose',3)
+    root=focus_subject(root,'compose')
+    sh('input','text','Weekend')
+    root=screen('subject')
+    tap(root,':id/message_content$')
+    sh('input','text','Promemoria')
+    root=screen('body')
+    sender=find(root,':id/reply_to_expander$')
+    recipient=find(root,':id/recipient_expander$')
+    assert sender is not None and recipient is not None
+    assert abs(xy(sender)[0]-xy(recipient)[0])<=1, 'Mismatched disclosure arrows'
+    record('ALIGNMENT PASS')
+    resize(2448,1848,'yes')
+    root=screen('opened-composer',2)
+    assert find(root,'Weekend') is not None and find(root,'Promemoria') is not None
+    minimize(root)
+    root=screen('draft',5)
+    assert find(root,'Weekend') is not None
+    tap(root,'^Compose$')
+    second=screen('second-compose',2)
+    second=focus_subject(second,'second')
+    sh('input','text','Viaggio')
+    time.sleep(1)
+    minimize(second)
+    stack=screen('stack',6)
+    tap(stack,'^2 drafts$')
+    choices=screen('choose-draft')
+    assert find(choices,'Weekend') is not None and find(choices,'Viaggio') is not None
+    record('DRAFT STACK PASS')
+    tap(choices,'Weekend')
+    root=screen('restored',4)
+    assert find(root,'Weekend') is not None and find(root,'Promemoria') is not None
+    record('DRAFT PASS')
+    tap(root,':id/to$')
+    addresses=['uno@example.test','due@example.test']
+    for i,address in enumerate(addresses):
+        sh('input','text',address)
+        typed=screen('typed-'+str(i))
+        assert address in find(typed,':id/to$').get('text',''), 'Input not delivered'
+        sh('input','keyevent','KEYCODE_ENTER')
+        root=screen('first-chip' if i==0 else 'recipients',2)
+        displayed=find(root,':id/to$').get('text','').replace(' ','').rstrip(',')
+        assert displayed==','.join(addresses[:i+1]), 'Unexpected recipients before sending: '+displayed
+    x,y=xy(find(root,':id/send$|^Send$'))
+    sh('input','swipe',x,y,x,y,850)
+    later=screen('later')
+    assert find(later,'Invia più tardi|Send later') is not None
+    assert not Path('/tmp/fixture-envelope').exists()
+    sh('input','keyevent','BACK')
+    root=screen('later-canceled')
+    record('LONG PRESS SEND LATER PASS')
+    tap(root,':id/send$|^Send$')
+    after=screen('sent',5)
+    for i in range(12):
+        if Path('/tmp/fixture-envelope').exists():break
+        time.sleep(1)
+    assert 'Weekend' in Path('/tmp/fixture-message').read_text(errors='replace')
+    dest=Path('/tmp/fixture-envelope').read_text()
+    assert 'UNO@EXAMPLE.TEST' in dest and 'DUE@EXAMPLE.TEST' in dest, dest
+    record('SMTP TWO RECIPIENTS PASS')
+try:
+    test()
+finally:
+    (d/'isolate-log.txt').write_text(sh('logcat','-d','-t','600','*:W'))
+    crash=sh('logcat','-b','crash','-d')
+    (d/'flow-crash.txt').write_text(crash)
+    assert 'FATAL EXCEPTION' not in crash and 'Fatal signal' not in crash
+,'Fix spacing')
+        tap(tools,'Fix spacing')
+        fixed=screen('fixed-text',2)
+        assert find(fixed,'^Ciao Ada$') is not None
+        tap(fixed,':id/mail_text_tool$')
+        tools=screen('text-list')
+        tap(tools,'Bulleted list')
+        body=screen('bullets')
+        assert find(body,'• Ciao Ada') is not None
+        record('TEXT TOOLS PASS')
+        tap(body,':id/mail_undo_tool$')
+        undone=screen('undo-text')
+        assert find(undone,'^Ciao Ada$') is not None
+        tap(undone,':id/mail_redo_tool$')
+        body=screen('redo-text')
+        assert find(body,'• Ciao Ada') is not None
+        record('UNDO AND REDO PASS')
+        tap(body,':id/mail_attach_tool$')
+        attach=screen('attachments-menu')
+        assert find(attach,'Attach file|Attach a file') is not None
+        sh('input','keyevent','BACK')
+        time.sleep(1)
+        area=screen('after-attach-menu')
+        tap(area,':id/mail_photos_tool$')
+        picker=screen('photo-library',4)
+        assert any('photopicker' in n.get('package','').lower() or 'providers.media' in n.get('package','').lower() or 'documentsui' in n.get('package','').lower() for n in picker.iter('node'))
+        sh('input','keyevent','BACK')
+        body=screen('back-from-photos',3)
+        assert find(body,'• Ciao Ada') is not None
+        record('ATTACHMENT MENU AND PHOTO PICKER PASS')
+        minimize(body)
+        root=screen('minimized',6)
+        tap(root,'^Prova$')
+        saved=screen('saved-again',4)
+        assert find(saved,'• Ciao Ada') is not None
+        tap(saved,'^More options$')
+        more=screen('editor-menu')
+        tap(more,'^Delete draft$')
+        confirm=screen('confirm-delete',2)
+        choices=[n for n in confirm.iter('node') if n.get('text')=='Delete draft' and n.get('clickable')=='true']
+        if choices:sh('input','tap',*xy(choices[-1]))
+        inbox=screen('after-delete',6)
+        assert find(inbox,'Programma numero') is not None and find(inbox,'^Prova$') is None
+        assert not Path('/tmp/fixture-envelope').exists()
+        record('DRAFT DELETE PASS')
+        return
+    if 'files' in sys.argv:
+        import email,email.policy,base64
+        sh('am','start','-W','-n','it.antlook.attachmentfixture/.Share')
+        share=screen('share-files',6)
+        assert find(share,'Allegati') is not None
+        tap(share,':id/to$')
+        sh('input','text','file@example.test')
+        sh('input','keyevent','KEYCODE_ENTER')
+        ready=screen('share-addressed',2)
+        tap(ready,':id/send$|^Send$')
+        screen('share-sent',6)
+        for _ in range(20):
+            if Path('/tmp/fixture-envelope').exists():break
+            time.sleep(1)
+        msg=email.message_from_bytes(Path('/tmp/fixture-message').read_bytes(),policy=email.policy.default)
+        assert 'FILE@EXAMPLE.TEST' in Path('/tmp/fixture-envelope').read_text()
+        attached={p.get_filename():p.get_payload(decode=True) for p in msg.walk() if p.get_filename()}
+        assert attached['allegato.txt']==b'Canale di prova',list(attached)
+        assert attached['foto.png']==base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=')
+        assert any(b'https://example.test/agenda' in (p.get_payload(decode=True) or b'') for p in msg.walk())
+        record('SMTP FILE IMAGE AND LINK PASS')
+        return
+    if 'gestures' in sys.argv:
+        tap(root,'^Filter messages,')
+        filtered=screen('filtered',2)
+        assert find(filtered,'Programma numero 00') is not None
+        assert find(filtered,'Programma numero 01') is None, 'Read message in unread filter'
+        tap(filtered,'^Filtered by$')
+        filters=screen('filter-panel')
+        assert find(filters,'^Filters$') is not None
+        sh('input','keyevent','BACK')
+        time.sleep(1)
+        tap(filtered,'^Turn off filters$')
+        root=screen('reset',2)
+        assert find(root,'Programma numero 01') is not None
+        record('FILTER PASS')
+        def subjects(tree):
+            return [v.get('text') for v in tree.iter('node') if v.get('text','').startswith('Programma numero')]
+        before=subjects(root)
+        assert before[1].endswith("01")
+        y=xy(find(root,'Programma numero 01'))[1]
+        sh('input','swipe',125,y,485,y,490)
+        screen('swipe-partial')
+        sh('input','swipe',535,y,1045,y,440)
+        changed=screen('marked-unread',2)
+        assert subjects(changed)[:3]==before[:3], 'Unexpected change to arrival order'
+        assert find(changed,'Unread · 14') is not None, 'Read state unchanged'
+        record('PARTIAL SWIPE AND ARRIVAL ORDER PASS')
+        root=changed
+        y=xy(find(root,'Programma numero'))[1]
+        sh('input','swipe',1070,y,517,y+4,430)
+        screen('swipe-left')
+        sh('input','swipe',400,1330,408,835,510)
+        sh('input','swipe',400,700,400,1280,530)
+        root=screen('after-scroll')
+        y=xy(find(root,'Programma numero'))[1]
+        sh('input','swipe',175,y,539,y,430)
+        screen('swipe-right')
+        sh('input','tap',334,y)
+        shortcuts=screen('quick-reminder')
+        assert find(shortcuts,'Scegli data e ora|Later|Tonight|Stasera') is not None, 'Right tray did not open reminder'
+        sh('input','keyevent','BACK')
+        time.sleep(1)
+        record('QUICK REMINDER PASS')
+        sh('input','swipe',380,1400,375,860,510)
+        sh('input','swipe',380,680,385,1320,530)
+        root=screen('swipe-reset')
+        x,y=xy(find(root,'Programma numero'))
+        sh('input','swipe',x,y,x,y,830)
+        actions=screen('actions')
+        assert find(actions,'Ricordamelo|Remind me') is not None, 'Missing message actions'
+        if find(actions,'Ricordamelo|Remind me') is not None:
+            tap(actions,'Ricordamelo|Remind me')
+            when=screen('remind')
+            if find(when,'più tardi|later|ora e data|data e ora') is not None:
+                tap(when,'più tardi|later|ora e data|data e ora')
+                cal=screen('calendar')
+                assert find(cal,'Ricordamelo|Remind me') is not None, 'Missing date chooser'
+                record('REMINDER CARD PASS')
+        sh('input','keyevent','BACK')
+        root=screen('list-return')
+        if find(root,'Programma numero') is None or find(root,'Ricordamelo|Remind me') is not None:
+            stop()
+            launch()
+            root=screen('list-reload')
+        x,y=xy(find(root,'Programma numero 02'))
+        sh('input','swipe',x,y,x,y,830)
+        more=screen('brand-actions')
+        tap(more,'^Forward$|^Inoltra$')
+        forwarding=screen('forward',4)
+        assert find(forwarding,'Programma numero 02') is not None and find(forwarding,':id/to$') is not None
+        record('FORWARD EDITOR PASS')
+        record('GESTURES PASS')
+        return
+    tap(root,'Programma numero')
+    root=screen('closed-reader',7)
+    assert find(root,':id/mail_language$') is not None, 'Missing English suggestion'
+    def controls(tree):
+        left=find(tree,':id/mail_digest$')
+        right=find(tree,':id/mail_language$')
+        assert left is not None and right is not None
+        a,b=[list(map(int,re.findall(r'\d+',view.get('bounds')))) for view in (left,right)]
+        assert a[1::2]==b[1::2] and a[2]<=b[0],(a,b)
+    controls(root)
+    record('READING BAR ALIGNMENT PASS')
+    tap(root,'^More options$')
+    options=screen('reading-tools')
+    assert find(options,'Translate to Italian') is not None
+    sh('input','keyevent','BACK')
+    time.sleep(1)
+    tap(root,':id/mail_digest$')
+    digest=screen('digest',2)
+    assert 'meeting' in find(digest,':id/mail_excerpt$').get('text','').lower()
+    assert find(digest,':id/mail_overview_label$') is not None
+    assert '×' not in find(digest,':id/mail_excerpt$').get('text','')
+    controls(digest)
+    record('INLINE SUMMARY PASS')
+    tap(digest,':id/mail_digest$')
+    time.sleep(1)
+    tap(root,':id/mail_language$')
+    translated=screen('translation',12)
+    assert find(translated,':id/mail_excerpt$') is not None, 'Translation did not open'
+    for i in range(12):
+        result=find(translated,':id/mail_excerpt$').get('text','')
+        if not re.search(r'Preparing|Translating',result):break
+        translated=screen('translation-progress',5)
+    assert 'Translation options' not in result
+    record('INLINE TRANSLATION '+('MODEL UNAVAILABLE' if re.search('unavailable|Preparing|Translating',result) else 'OUTPUT '+result[:120]))
+    tap(translated,':id/mail_language$')
+    time.sleep(1)
+    for n,w,h,mode in [('open',2448,1848,'yes'),('vertical',1848,2448,'no'),('closed',1248,1972,'yes')]:
+        resize(w,h,mode)
+        root=screen(n+'-reading',2)
+        assert find(root,'Programma numero|Programma della giornata') is not None
+        if n=='open':
+            controls(root)
+            def slots(tree):
+                return [x.get('text') for x in tree.iter('node') if x.get('text','').startswith('Programma numero') and xy(x)[0]<920][:3]
+            order=slots(root)
+            assert order==['Programma numero 00','Programma numero 01','Programma numero 02'],order
+            y=xy(find(root,'Programma numero 01'))[1]
+            sh('input','swipe',115,y,375,y+105,390)
+            screen('open-drift')
+            sh('input','swipe',480,y,815,y+51,420)
+            changed=screen('open-swiped',3)
+            assert slots(changed)==order and find(changed,'unread, Anna Rossi') is not None
+            assert find(changed,':id/mail_language$') is not None
+            tap(changed,'Programma numero 02')
+            nextmail=screen('open-selected',5)
+            assert slots(nextmail)==order and find(nextmail,'unread, Netflix') is None
+            record('OPEN PANE SWIPE DRIFT RESUME AND ORDER PASS')
+    sh('input','keyevent','BACK')
+    root=screen('back-inbox')
+    if find(root,'Programma numero') is None:
+        launch()
+        root=screen('return-inbox')
+    tap(root,'^Compose$|^Componi$|^Scrivi$|^Nuovo messaggio$')
+    root=screen('compose',3)
+    root=focus_subject(root,'compose')
+    sh('input','text','Weekend')
+    root=screen('subject')
+    tap(root,':id/message_content$')
+    sh('input','text','Promemoria')
+    root=screen('body')
+    sender=find(root,':id/reply_to_expander$')
+    recipient=find(root,':id/recipient_expander$')
+    assert sender is not None and recipient is not None
+    assert abs(xy(sender)[0]-xy(recipient)[0])<=1, 'Mismatched disclosure arrows'
+    record('ALIGNMENT PASS')
+    resize(2448,1848,'yes')
+    root=screen('opened-composer',2)
+    assert find(root,'Weekend') is not None and find(root,'Promemoria') is not None
+    minimize(root)
+    root=screen('draft',5)
+    assert find(root,'Weekend') is not None
+    tap(root,'^Compose$')
+    second=screen('second-compose',2)
+    second=focus_subject(second,'second')
+    sh('input','text','Viaggio')
+    time.sleep(1)
+    minimize(second)
+    stack=screen('stack',6)
+    tap(stack,'^2 drafts$')
+    choices=screen('choose-draft')
+    assert find(choices,'Weekend') is not None and find(choices,'Viaggio') is not None
+    record('DRAFT STACK PASS')
+    tap(choices,'Weekend')
+    root=screen('restored',4)
+    assert find(root,'Weekend') is not None and find(root,'Promemoria') is not None
+    record('DRAFT PASS')
+    tap(root,':id/to$')
+    addresses=['uno@example.test','due@example.test']
+    for i,address in enumerate(addresses):
+        sh('input','text',address)
+        typed=screen('typed-'+str(i))
+        assert address in find(typed,':id/to$').get('text',''), 'Input not delivered'
+        sh('input','keyevent','KEYCODE_ENTER')
+        root=screen('first-chip' if i==0 else 'recipients',2)
+        displayed=find(root,':id/to$').get('text','').replace(' ','').rstrip(',')
+        assert displayed==','.join(addresses[:i+1]), 'Unexpected recipients before sending: '+displayed
+    x,y=xy(find(root,':id/send$|^Send$'))
+    sh('input','swipe',x,y,x,y,850)
+    later=screen('later')
+    assert find(later,'Invia più tardi|Send later') is not None
+    assert not Path('/tmp/fixture-envelope').exists()
+    sh('input','keyevent','BACK')
+    root=screen('later-canceled')
+    record('LONG PRESS SEND LATER PASS')
+    tap(root,':id/send$|^Send$')
+    after=screen('sent',5)
+    for i in range(12):
+        if Path('/tmp/fixture-envelope').exists():break
+        time.sleep(1)
+    assert 'Weekend' in Path('/tmp/fixture-message').read_text(errors='replace')
+    dest=Path('/tmp/fixture-envelope').read_text()
+    assert 'UNO@EXAMPLE.TEST' in dest and 'DUE@EXAMPLE.TEST' in dest, dest
+    record('SMTP TWO RECIPIENTS PASS')
+try:
+    test()
+finally:
+    (d/'isolate-log.txt').write_text(sh('logcat','-d','-t','600','*:W'))
+    crash=sh('logcat','-b','crash','-d')
+    (d/'flow-crash.txt').write_text(crash)
+    assert 'FATAL EXCEPTION' not in crash and 'Fatal signal' not in crash
+,'Attach file|Attach a file')
+        sh('input','keyevent','BACK')
+        time.sleep(1)
+        area=screen('after-attach-menu')
+        tap(area,':id/mail_photos_tool$')
+        picker=screen('photo-library',4)
+        assert any('photopicker' in n.get('package','').lower() or 'providers.media' in n.get('package','').lower() or 'documentsui' in n.get('package','').lower() for n in picker.iter('node'))
+        sh('input','keyevent','BACK')
+        body=screen('back-from-photos',3)
+        assert find(body,'• Ciao Ada') is not None
+        record('ATTACHMENT MENU AND PHOTO PICKER PASS')
+        minimize(body)
+        root=screen('minimized',6)
+        tap(root,'^Prova$')
+        saved=screen('saved-again',4)
+        assert find(saved,'• Ciao Ada') is not None
+        tap(saved,'^More options$')
+        more=screen('editor-menu')
+        tap(more,'^Delete draft$')
+        confirm=screen('confirm-delete',2)
+        choices=[n for n in confirm.iter('node') if n.get('text')=='Delete draft' and n.get('clickable')=='true']
+        if choices:sh('input','tap',*xy(choices[-1]))
+        inbox=screen('after-delete',6)
+        assert find(inbox,'Programma numero') is not None and find(inbox,'^Prova$') is None
+        assert not Path('/tmp/fixture-envelope').exists()
+        record('DRAFT DELETE PASS')
+        return
+    if 'files' in sys.argv:
+        import email,email.policy,base64
+        sh('am','start','-W','-n','it.antlook.attachmentfixture/.Share')
+        share=screen('share-files',6)
+        assert find(share,'Allegati') is not None
+        tap(share,':id/to$')
+        sh('input','text','file@example.test')
+        sh('input','keyevent','KEYCODE_ENTER')
+        ready=screen('share-addressed',2)
+        tap(ready,':id/send$|^Send$')
+        screen('share-sent',6)
+        for _ in range(20):
+            if Path('/tmp/fixture-envelope').exists():break
+            time.sleep(1)
+        msg=email.message_from_bytes(Path('/tmp/fixture-message').read_bytes(),policy=email.policy.default)
+        assert 'FILE@EXAMPLE.TEST' in Path('/tmp/fixture-envelope').read_text()
+        attached={p.get_filename():p.get_payload(decode=True) for p in msg.walk() if p.get_filename()}
+        assert attached['allegato.txt']==b'Canale di prova',list(attached)
+        assert attached['foto.png']==base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=')
+        assert any(b'https://example.test/agenda' in (p.get_payload(decode=True) or b'') for p in msg.walk())
+        record('SMTP FILE IMAGE AND LINK PASS')
+        return
+    if 'gestures' in sys.argv:
+        tap(root,'^Filter messages,')
+        filtered=screen('filtered',2)
+        assert find(filtered,'Programma numero 00') is not None
+        assert find(filtered,'Programma numero 01') is None, 'Read message in unread filter'
+        tap(filtered,'^Filtered by$')
+        filters=screen('filter-panel')
+        assert find(filters,'^Filters$') is not None
+        sh('input','keyevent','BACK')
+        time.sleep(1)
+        tap(filtered,'^Turn off filters$')
+        root=screen('reset',2)
+        assert find(root,'Programma numero 01') is not None
+        record('FILTER PASS')
+        def subjects(tree):
+            return [v.get('text') for v in tree.iter('node') if v.get('text','').startswith('Programma numero')]
+        before=subjects(root)
+        assert before[1].endswith("01")
+        y=xy(find(root,'Programma numero 01'))[1]
+        sh('input','swipe',125,y,485,y,490)
+        screen('swipe-partial')
+        sh('input','swipe',535,y,1045,y,440)
+        changed=screen('marked-unread',2)
+        assert subjects(changed)[:3]==before[:3], 'Unexpected change to arrival order'
+        assert find(changed,'Unread · 14') is not None, 'Read state unchanged'
+        record('PARTIAL SWIPE AND ARRIVAL ORDER PASS')
+        root=changed
+        y=xy(find(root,'Programma numero'))[1]
+        sh('input','swipe',1070,y,517,y+4,430)
+        screen('swipe-left')
+        sh('input','swipe',400,1330,408,835,510)
+        sh('input','swipe',400,700,400,1280,530)
+        root=screen('after-scroll')
+        y=xy(find(root,'Programma numero'))[1]
+        sh('input','swipe',175,y,539,y,430)
+        screen('swipe-right')
+        sh('input','tap',334,y)
+        shortcuts=screen('quick-reminder')
+        assert find(shortcuts,'Scegli data e ora|Later|Tonight|Stasera') is not None, 'Right tray did not open reminder'
+        sh('input','keyevent','BACK')
+        time.sleep(1)
+        record('QUICK REMINDER PASS')
+        sh('input','swipe',380,1400,375,860,510)
+        sh('input','swipe',380,680,385,1320,530)
+        root=screen('swipe-reset')
+        x,y=xy(find(root,'Programma numero'))
+        sh('input','swipe',x,y,x,y,830)
+        actions=screen('actions')
+        assert find(actions,'Ricordamelo|Remind me') is not None, 'Missing message actions'
+        if find(actions,'Ricordamelo|Remind me') is not None:
+            tap(actions,'Ricordamelo|Remind me')
+            when=screen('remind')
+            if find(when,'più tardi|later|ora e data|data e ora') is not None:
+                tap(when,'più tardi|later|ora e data|data e ora')
+                cal=screen('calendar')
+                assert find(cal,'Ricordamelo|Remind me') is not None, 'Missing date chooser'
+                record('REMINDER CARD PASS')
+        sh('input','keyevent','BACK')
+        root=screen('list-return')
+        if find(root,'Programma numero') is None or find(root,'Ricordamelo|Remind me') is not None:
+            stop()
+            launch()
+            root=screen('list-reload')
+        x,y=xy(find(root,'Programma numero 02'))
+        sh('input','swipe',x,y,x,y,830)
+        more=screen('brand-actions')
+        tap(more,'^Forward$|^Inoltra$')
+        forwarding=screen('forward',4)
+        assert find(forwarding,'Programma numero 02') is not None and find(forwarding,':id/to$') is not None
+        record('FORWARD EDITOR PASS')
+        record('GESTURES PASS')
+        return
+    tap(root,'Programma numero')
+    root=screen('closed-reader',7)
+    assert find(root,':id/mail_language$') is not None, 'Missing English suggestion'
+    def controls(tree):
+        left=find(tree,':id/mail_digest$')
+        right=find(tree,':id/mail_language$')
+        assert left is not None and right is not None
+        a,b=[list(map(int,re.findall(r'\d+',view.get('bounds')))) for view in (left,right)]
+        assert a[1::2]==b[1::2] and a[2]<=b[0],(a,b)
+    controls(root)
+    record('READING BAR ALIGNMENT PASS')
+    tap(root,'^More options$')
+    options=screen('reading-tools')
+    assert find(options,'Translate to Italian') is not None
+    sh('input','keyevent','BACK')
+    time.sleep(1)
+    tap(root,':id/mail_digest$')
+    digest=screen('digest',2)
+    assert 'meeting' in find(digest,':id/mail_excerpt$').get('text','').lower()
+    assert find(digest,':id/mail_overview_label$') is not None
+    assert '×' not in find(digest,':id/mail_excerpt$').get('text','')
+    controls(digest)
+    record('INLINE SUMMARY PASS')
+    tap(digest,':id/mail_digest$')
+    time.sleep(1)
+    tap(root,':id/mail_language$')
+    translated=screen('translation',12)
+    assert find(translated,':id/mail_excerpt$') is not None, 'Translation did not open'
+    for i in range(12):
+        result=find(translated,':id/mail_excerpt$').get('text','')
+        if not re.search(r'Preparing|Translating',result):break
+        translated=screen('translation-progress',5)
+    assert 'Translation options' not in result
+    record('INLINE TRANSLATION '+('MODEL UNAVAILABLE' if re.search('unavailable|Preparing|Translating',result) else 'OUTPUT '+result[:120]))
+    tap(translated,':id/mail_language$')
+    time.sleep(1)
+    for n,w,h,mode in [('open',2448,1848,'yes'),('vertical',1848,2448,'no'),('closed',1248,1972,'yes')]:
+        resize(w,h,mode)
+        root=screen(n+'-reading',2)
+        assert find(root,'Programma numero|Programma della giornata') is not None
+        if n=='open':
+            controls(root)
+            def slots(tree):
+                return [x.get('text') for x in tree.iter('node') if x.get('text','').startswith('Programma numero') and xy(x)[0]<920][:3]
+            order=slots(root)
+            assert order==['Programma numero 00','Programma numero 01','Programma numero 02'],order
+            y=xy(find(root,'Programma numero 01'))[1]
+            sh('input','swipe',115,y,375,y+105,390)
+            screen('open-drift')
+            sh('input','swipe',480,y,815,y+51,420)
+            changed=screen('open-swiped',3)
+            assert slots(changed)==order and find(changed,'unread, Anna Rossi') is not None
+            assert find(changed,':id/mail_language$') is not None
+            tap(changed,'Programma numero 02')
+            nextmail=screen('open-selected',5)
+            assert slots(nextmail)==order and find(nextmail,'unread, Netflix') is None
+            record('OPEN PANE SWIPE DRIFT RESUME AND ORDER PASS')
+    sh('input','keyevent','BACK')
+    root=screen('back-inbox')
+    if find(root,'Programma numero') is None:
+        launch()
+        root=screen('return-inbox')
+    tap(root,'^Compose$|^Componi$|^Scrivi$|^Nuovo messaggio$')
+    root=screen('compose',3)
+    root=focus_subject(root,'compose')
+    sh('input','text','Weekend')
+    root=screen('subject')
+    tap(root,':id/message_content$')
+    sh('input','text','Promemoria')
+    root=screen('body')
+    sender=find(root,':id/reply_to_expander$')
+    recipient=find(root,':id/recipient_expander$')
+    assert sender is not None and recipient is not None
+    assert abs(xy(sender)[0]-xy(recipient)[0])<=1, 'Mismatched disclosure arrows'
+    record('ALIGNMENT PASS')
+    resize(2448,1848,'yes')
+    root=screen('opened-composer',2)
+    assert find(root,'Weekend') is not None and find(root,'Promemoria') is not None
+    minimize(root)
+    root=screen('draft',5)
+    assert find(root,'Weekend') is not None
+    tap(root,'^Compose$')
+    second=screen('second-compose',2)
+    second=focus_subject(second,'second')
+    sh('input','text','Viaggio')
+    time.sleep(1)
+    minimize(second)
+    stack=screen('stack',6)
+    tap(stack,'^2 drafts$')
+    choices=screen('choose-draft')
+    assert find(choices,'Weekend') is not None and find(choices,'Viaggio') is not None
+    record('DRAFT STACK PASS')
+    tap(choices,'Weekend')
+    root=screen('restored',4)
+    assert find(root,'Weekend') is not None and find(root,'Promemoria') is not None
+    record('DRAFT PASS')
+    tap(root,':id/to$')
+    addresses=['uno@example.test','due@example.test']
+    for i,address in enumerate(addresses):
+        sh('input','text',address)
+        typed=screen('typed-'+str(i))
+        assert address in find(typed,':id/to$').get('text',''), 'Input not delivered'
+        sh('input','keyevent','KEYCODE_ENTER')
+        root=screen('first-chip' if i==0 else 'recipients',2)
+        displayed=find(root,':id/to$').get('text','').replace(' ','').rstrip(',')
+        assert displayed==','.join(addresses[:i+1]), 'Unexpected recipients before sending: '+displayed
+    x,y=xy(find(root,':id/send$|^Send$'))
+    sh('input','swipe',x,y,x,y,850)
+    later=screen('later')
+    assert find(later,'Invia più tardi|Send later') is not None
+    assert not Path('/tmp/fixture-envelope').exists()
+    sh('input','keyevent','BACK')
+    root=screen('later-canceled')
+    record('LONG PRESS SEND LATER PASS')
+    tap(root,':id/send$|^Send$')
+    after=screen('sent',5)
+    for i in range(12):
+        if Path('/tmp/fixture-envelope').exists():break
+        time.sleep(1)
+    assert 'Weekend' in Path('/tmp/fixture-message').read_text(errors='replace')
+    dest=Path('/tmp/fixture-envelope').read_text()
+    assert 'UNO@EXAMPLE.TEST' in dest and 'DUE@EXAMPLE.TEST' in dest, dest
+    record('SMTP TWO RECIPIENTS PASS')
+try:
+    test()
+finally:
+    (d/'isolate-log.txt').write_text(sh('logcat','-d','-t','600','*:W'))
+    crash=sh('logcat','-b','crash','-d')
+    (d/'flow-crash.txt').write_text(crash)
+    assert 'FATAL EXCEPTION' not in crash and 'Fatal signal' not in crash
+,'Fix spacing')
         tap(tools,'Fix spacing')
         fixed=screen('fixed-text',2)
         assert find(fixed,'^Ciao Ada$') is not None
