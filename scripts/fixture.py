@@ -46,6 +46,14 @@ def tap(root,pattern):
     sh('input','tap',*xy(node))
 def resize(w,h,night):
     sh('wm','size',str(w)+'x'+str(h));sh('wm','density',440);sh('cmd','uimode','night',night);time.sleep(3)
+def focus_subject(tree,name):
+    # The IME resize can finish after the first hierarchy dump on a cold boot.
+    for i in range(3):
+        tap(tree,':id/subject$')
+        tree=screen(name+'-focus-'+str(i),1)
+        if find(tree,':id/subject$').get('focused')=='true':
+            return tree
+    raise AssertionError('Cannot focus subject after keyboard resize')
 def minimize(tree):
     assert find(tree,':id/mail_minimize_tool$') is None
     x,y=xy(find(tree,':id/toolbar$'))
@@ -155,7 +163,7 @@ def test():
         root=screen('restart')
         tap(root,'^Compose$')
         root=screen('new-draft',3)
-        tap(root,':id/subject$')
+        root=focus_subject(root,'editing')
         sh('input','text','Prova')
         root=screen('editing-subject')
         tap(root,':id/message_content$')
@@ -346,7 +354,7 @@ def test():
         root=screen('return-inbox')
     tap(root,'^Compose$|^Componi$|^Scrivi$|^Nuovo messaggio$')
     root=screen('compose',3)
-    tap(root,':id/subject$')
+    root=focus_subject(root,'compose')
     sh('input','text','Weekend')
     root=screen('subject')
     tap(root,':id/message_content$')
@@ -365,7 +373,7 @@ def test():
     assert find(root,'Weekend') is not None
     tap(root,'^Compose$')
     second=screen('second-compose',2)
-    tap(second,':id/subject$')
+    second=focus_subject(second,'second')
     sh('input','text','Viaggio')
     time.sleep(1)
     minimize(second)
