@@ -48,6 +48,22 @@ def find(root,pattern):
 def xy(node):
     x,y,r,b=map(int,re.findall(r'\d+',node.get('bounds')))
     return (x+r)//2,(y+b)//2
+def check_compose_edges(root):
+    bar=find(root,':id/toolbar$')
+    x0,_,x1,_=map(int,re.findall(r'\d+',find(root,':id/coordinator_layout$').get('bounds')))
+    nav,send=[xy(find(root,k)) for k in ('^Cancel$',':id/send$')]
+    left=nav[0]-x0
+    right=x1-send[0]
+    print('COMPOSE MARGINS',left,right,nav,send,flush=True)
+    assert abs(left-right)<=1, (left,right)
+    assert max(nav[1],send[1])-min(nav[1],send[1])<=1
+    assert find(bar,'^More options$') is None
+    tools=[xy(find(root,':id/mail_'+k+'_tool$')) for k in ('text','attach','more')]
+    assert len({y for x,y in tools})==1 and tools[-1][1]>send[1]
+    assert x1-tools[-1][0] >= 72
+    assert tools[0][0]-x0>=64
+    assert left>=96
+    print('COMPOSE EDGES PASS',flush=True)
 def tap(root,pattern):
     node=find(root,pattern)
     assert node is not None, pattern
@@ -219,6 +235,7 @@ def test():
         stop()
         sh('am','start','-W','-a',pkg+'.COMPOSE','-n',pkg+'/com.fsck.k9.activity.MessageHomeActivity')
         draft=screen('shortcut-compose',4)
+        check_compose_edges(draft)
         assert find(draft,':id/message_content$') is not None
         record('HOME SHORTCUT PASS')
         return
@@ -273,6 +290,7 @@ def test():
         tap(root,':id/message_content$')
         sh('input','text','Ciao%s%sAda')
         root=screen('text-draft')
+        check_compose_edges(root)
         tap(root,':id/mail_text_tool$')
         tools=screen('text-tools')
         def check_anchor(before, menu, button, last):
@@ -316,7 +334,7 @@ def test():
         tap(root,'^Prova$')
         saved=screen('saved-again',4)
         assert find(saved,'• Ciao Ada') is not None
-        tap(saved,'^More options$')
+        tap(saved,':id/mail_more_tool$')
         more=screen('editor-menu')
         tap(more,'^Delete draft$')
         confirm=screen('confirm-delete',2)
@@ -498,6 +516,7 @@ def test():
     record('ALIGNMENT PASS')
     resize(2448,1848,'yes')
     root=screen('opened-composer',2)
+    check_compose_edges(root)
     assert find(root,'Weekend') is not None and find(root,'Promemoria') is not None
     minimize(root)
     root=screen('draft',5)
@@ -529,6 +548,14 @@ def test():
         assert displayed==','.join(addresses[:i+1]), 'Unexpected recipients before sending: '+displayed
     x,y=xy(find(root,':id/send$|^Send$'))
     sh('input','swipe',x,y,x,y,850)
+    actions=screen('send-options')
+    when=find(actions,'Invia più tardi|Send later')
+    assert when is not None
+    discard=find(actions,'^Delete draft$')
+    assert discard is not None and xy(when)[1]<xy(discard)[1]
+    assert not Path('/tmp/fixture-envelope').exists()
+    record('LONG PRESS OPTIONS NO SEND PASS')
+    tap(actions,'Invia più tardi|Send later')
     later=screen('later')
     assert find(later,'Invia più tardi|Send later') is not None
     assert not Path('/tmp/fixture-envelope').exists()
