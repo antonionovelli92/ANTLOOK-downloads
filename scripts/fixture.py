@@ -158,6 +158,52 @@ def test():
     assert find(root,'lid=example|cid=sport') is None, 'Tracking shown in mailbox'
     record('SENDERS PASS')
     assert find(root,'═════') is None
+    if 'selection' in sys.argv:
+        channel_lines=sh('dumpsys','notification','--noredact').splitlines()
+        assert any('messages_channel_'+uid in line and 'NotificationChannel{' in line and 'mImportance=4' in line and 'mDeleted=true' not in line for line in channel_lines),'No high importance channel for this new mailbox'
+        record('NEW MAIL HIGH IMPORTANCE PASS')
+        for mode,w,h,night in [('closed',1248,1972,'no'),('open',2448,1848,'yes')]:
+            resize(w,h,night)
+            base=screen(mode+'-list',3)
+            if find(base,'^Select$') is not None:
+                tap(base,'^Select$')
+            else:
+                tap(base,'^More options$')
+                menu=screen(mode+'-edit-menu')
+                tap(menu,'^Select$')
+            edit=screen(mode+'-selection')
+            assert find(edit,'^Select all$') is not None and find(edit,'^Done$') is not None
+            assert find(edit,'^Voice search$') is None
+            one=xy(find(edit,'Programma numero 00'))[1]
+            three=xy(find(edit,'Programma numero 02'))[1]
+            sh('input','swipe',110,one,110,three,620)
+            chosen=screen(mode+'-range',2)
+            assert find(chosen,'^3 selected$') is not None,'Expected three checked rows'
+            tap(chosen,'^More$')
+            options=screen(mode+'-edit-menu')
+            tap(options,'^Select all$')
+            every=screen(mode+'-every')
+            tap(every,'^More$')
+            options=screen(mode+'-options')
+            tap(options,'^Deselect all$')
+            clear=screen(mode+'-clear')
+            assert find(clear,'^Select all$') is not None
+            tap(clear,'Programma numero 01')
+            changed=screen(mode+'-one')
+            assert find(changed,'^1 selected$') is not None
+            if mode=='closed':tap(changed,'^Done$')
+            else:sh('input','keyevent','BACK')
+            restored=screen(mode+'-restored')
+            assert find(restored,'^Voice search$') is not None and find(restored,'^Deselect all$') is None
+            record('SELECTION RANGE, ALL, CLEAR, EXIT PASS '+mode)
+        shortcuts=sh('dumpsys','shortcut')
+        assert 'mail-compose' in shortcuts and 'mail-unread' in shortcuts
+        stop()
+        sh('am','start','-W','-a',pkg+'.COMPOSE','-n',pkg+'/com.fsck.k9.activity.MessageHomeActivity')
+        draft=screen('shortcut-compose',4)
+        assert find(draft,':id/message_content$') is not None
+        record('HOME SHORTCUT PASS')
+        return
     if 'glass' in sys.argv:
         for mode,night in [('light','no'),('dark','yes')]:
             resize(1248,1972,night)
