@@ -1,8 +1,18 @@
 # ANTLOOK · Android
 
-[Scarica ANTLOOK 1.8.0 per Android](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.8.0/ANTLOOK-1.8.0.apk)
+[Scarica ANTLOOK 1.9.0 per Android](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.9.0/ANTLOOK-1.9.0.apk)
 
-L’APK aggiorna 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.3.0, 1.4.0, 1.5.0, 1.6.0 e 1.7.0 mantenendo la stessa firma. Per Hotmail e Outlook inserisci l’indirizzo completo, tocca Successivo e poi Accedi. Completa il login sulla pagina Microsoft. Controlla che l’accesso IMAP sia attivo in [Outlook.com](https://support.microsoft.com/it-it/outlook/pop-imap-and-smtp-settings-for-outlook-com).
+L’APK aggiorna 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.3.0, 1.4.0, 1.5.0, 1.6.0, 1.7.0 e 1.8.0 mantenendo la stessa firma. Per Hotmail e Outlook inserisci l’indirizzo completo, tocca Successivo e poi Accedi. Completa il login sulla pagina Microsoft. Controlla che l’accesso IMAP sia attivo in [Outlook.com](https://support.microsoft.com/it-it/outlook/pop-imap-and-smtp-settings-for-outlook-com).
+
+## 1.9.0 · Selezione e notifiche
+
+- Tocca **Seleziona** e trascina lungo i cerchi a sinistra delle foto. Con la selezione attiva, **⋯** consente di selezionare o deselezionare tutto. La **X** riporta alla lettura. La bandiera apre le azioni di gruppo.
+- Dalla Home tieni premuta l’icona per **Nuovo messaggio** o **Non lette**.
+- Per le caselle IMAP già configurate, **⋯ → Notifiche → Banner e suono** apre le impostazioni Android. Le nuove caselle usano l’importanza alta per le notifiche dei messaggi.
+- Le icone dei mittenti evitano il secondo ritaglio adattivo. Il logo Inter si aggiorna dal sito ufficiale.
+- In composizione, **Aa** offre anche maiuscole e minuscole quando c’è spazio sopra la tastiera. Agiscono sul testo selezionato o sul paragrafo corrente.
+
+[Prove su Android 36](https://github.com/antonionovelli92/ANTLOOK-downloads/actions/runs/49610099977)
 
 ## 1.8.0 · Vetro e strumenti di scrittura
 
@@ -115,6 +125,6 @@ Da Android 12 con accelerazione hardware la sfocatura dietro la barra di ricerca
 
 La verifica della versione 1.4.0 include [aggiornamento e avvio](https://github.com/antonionovelli92/ANTLOOK-downloads/actions/runs/49388121412/job/152004752546), [gesti e filtri](https://github.com/antonionovelli92/ANTLOOK-downloads/actions/runs/49388121412/job/152004752487) e [posta e bozze](https://github.com/antonionovelli92/ANTLOOK-downloads/actions/runs/49389310610). La prova usa un emulatore Android 36 e una casella IMAP di prova. La consegna a schermo spento e la sincronizzazione con Hotmail vanno verificate sul dispositivo. L’accesso Google resta da configurare.
 
-[APK, checksum e archivio completo dei sorgenti](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/tag/v1.8.0)
+[APK, checksum e archivio completo dei sorgenti](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/tag/v1.9.0)
 
-Basato su Thunderbird Android e K-9 Mail. Le licenze sono incluse nel file ANTLOOK-1.8.0-sorgenti.zip.
+Basato su Thunderbird Android e K-9 Mail. Le licenze sono incluse nel file ANTLOOK-1.9.0-sorgenti.zip.
