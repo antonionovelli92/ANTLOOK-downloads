@@ -70,11 +70,22 @@ def test():
     resize(1248,1972,'no')
     launch()
     stop()
-    adb('root');adb('wait-for-device')
+    # Android can restart adbd before returning its acknowledgement on a cold emulator.
+    for attempt in range(3):
+        try:
+            adb('wait-for-device')
+            if sh('id','-u')=='0':break
+            adb('root')
+            adb('wait-for-device')
+            if sh('id','-u')=='0':break
+        except subprocess.CalledProcessError:
+            if attempt==2:raise
+        time.sleep(2)
     assert sh('id','-u')=='0'
     adb('reverse','tcp:1143','tcp:1143')
     adb('reverse','tcp:1025','tcp:1025')
     sh('pm','grant',pkg,'android.permission.POST_NOTIFICATIONS')
+    stop()
     db='/data/data/'+pkg+'/databases/'
     uid='88ed0440-9bb4-4c96-8e98-1cadaf15000a'
     def sql(name,s):
@@ -88,10 +99,17 @@ def test():
     sh('logcat','-c')
     if 'upgrade' in sys.argv:
         prefs({'ringtone':'content://settings/system/notification_sound','ring':'true','notifyNewMail':'true'})
-    launch()
-    screen('first',3)
-    stop()
     name=uid+'.db'
+    assert sql('preferences_storage',"SELECT value FROM preferences_storage WHERE primkey='accountUuids';")==uid
+    for attempt in range(2):
+        launch()
+        screen('first' if attempt==0 else 'first-restart',3)
+        ready=sh('if test -f '+db+name+'; then echo ready; fi')
+        stop()
+        if ready=='ready':break
+        assert sql('preferences_storage',"SELECT value FROM preferences_storage WHERE primkey='accountUuids';")==uid
+        record('Synthetic mailbox present. Waiting for the first cold start.')
+        time.sleep(2)
     assert sh('test -f '+db+name+' && echo ok')=='ok'
     record(sql(name,'SELECT id,type,name FROM folders;'))
     folderIds={}
