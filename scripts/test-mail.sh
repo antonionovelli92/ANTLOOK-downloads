@@ -23,14 +23,16 @@ for i in range(25):
     m["Subject"]="Programma numero %02d"%i
     m["Date"]=formatdate(time.time()-60*i)
     m["Message-ID"]="<mail%d@example.test>"%i
-    m.set_content("Incontro sabato ( ? lid=example&cid=sport:news:mail ) ( ?lid=two&cid=sport ) alle 10" if i==4 else "Ciao Ada, ci vediamo sabato alle 10? Ti mando il programma della giornata. A presto!")
+    m.set_content("Incontro sabato ═══════════════ ( ? lid=example&cid=sport:news:mail ) ( ?lid=two&cid=sport ) alle 10" if i==4 else "Ciao Ada, ci vediamo sabato alle 10? Ti mando il programma della giornata. A presto!")
     if i==0:
         m.set_content("Hello, your new schedule is available. Please check your account for the details of the meeting.")
         m.add_alternative("<h2>Programma della giornata</h2><p>We have received your request. Please check your account for the new message.</p>"+"<p>You can now review the schedule for your next meeting with the team.</p>"*16,subtype='html')
     else:m.add_alternative("<h2>Programma della giornata</h2><p>Ciao Ada, ci vediamo sabato alle 10?</p>"+"<p>Appuntamento con il gruppo in centro.</p>"*16,subtype='html')
     p=Path('/tmp/mailtest/data/Maildir/cur')/(str(1700000100-i)+'.test:2,'+('S' if i%2 else ''))
     p.write_bytes(m.as_bytes())
-    os.utime(p,(time.time()-60*i,time.time()-60*i))
+    # Internal delivery timestamp differs from the displayed Date header.
+    timestamp=time.time()+30 if i==3 else time.time()-60*i
+    os.utime(p,(timestamp,timestamp))
 PY
 sudo chown -R nobody:nogroup "$dir/data"
 cat > "$dir/config" <<'CONF'

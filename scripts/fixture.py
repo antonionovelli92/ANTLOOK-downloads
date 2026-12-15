@@ -93,6 +93,29 @@ def test():
     assert all(find(root,'^'+name+'$') is not None for name in ['Netflix','Samsung','NBA']), 'Missing branded senders'
     assert find(root,'lid=example|cid=sport') is None, 'Tracking shown in mailbox'
     record('SENDERS PASS')
+    assert find(root,'═════') is None
+    if 'files' in sys.argv:
+        import email,email.policy,base64
+        sh('am','start','-W','-n','it.antlook.attachmentfixture/.Share')
+        share=screen('share-files',6)
+        assert find(share,'Allegati') is not None
+        tap(share,':id/to$')
+        sh('input','text','file@example.test')
+        sh('input','keyevent','KEYCODE_ENTER')
+        ready=screen('share-addressed',2)
+        tap(ready,':id/send$|^Send$')
+        screen('share-sent',6)
+        for _ in range(20):
+            if Path('/tmp/fixture-envelope').exists():break
+            time.sleep(1)
+        msg=email.message_from_bytes(Path('/tmp/fixture-message').read_bytes(),policy=email.policy.default)
+        assert 'FILE@EXAMPLE.TEST' in Path('/tmp/fixture-envelope').read_text()
+        attached={p.get_filename():p.get_payload(decode=True) for p in msg.walk() if p.get_filename()}
+        assert attached['allegato.txt']==b'Canale di prova',list(attached)
+        assert attached['foto.png']==base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=')
+        assert any(b'https://example.test/agenda' in (p.get_payload(decode=True) or b'') for p in msg.walk())
+        record('SMTP FILE IMAGE AND LINK PASS')
+        return
     if 'gestures' in sys.argv:
         tap(root,'^Filter messages,')
         filtered=screen('filtered',2)
@@ -173,20 +196,43 @@ def test():
     assert find(options,'Translate to Italian') is not None
     sh('input','keyevent','BACK')
     time.sleep(1)
+    tap(root,':id/mail_digest$')
+    digest=screen('digest',2)
+    assert 'meeting' in find(digest,':id/mail_excerpt$').get('text','').lower()
+    record('INLINE SUMMARY PASS')
+    tap(digest,':id/mail_digest$')
+    time.sleep(1)
     tap(root,':id/mail_language$')
     translated=screen('translation',12)
     assert find(translated,':id/mail_excerpt$') is not None, 'Translation did not open'
-    if find(translated,'^Translation options$') is not None:
-        tap(translated,'^Translation options$')
-        fallback=screen('translation-options')
-        assert find(fallback,'Copy text') is not None
-        sh('input','keyevent','BACK')
-        time.sleep(1)
-    record('TRANSLATION UI PASS')
+    for i in range(12):
+        result=find(translated,':id/mail_excerpt$').get('text','')
+        if not re.search(r'Preparing|Translating',result):break
+        translated=screen('translation-progress',5)
+    assert 'Translation options' not in result
+    record('INLINE TRANSLATION '+('MODEL UNAVAILABLE' if re.search('unavailable|Preparing|Translating',result) else 'OUTPUT '+result[:120]))
+    tap(translated,':id/mail_language$')
+    time.sleep(1)
     for n,w,h,mode in [('open',2448,1848,'yes'),('vertical',1848,2448,'no'),('closed',1248,1972,'yes')]:
         resize(w,h,mode)
         root=screen(n+'-reading',2)
         assert find(root,'Programma numero|Programma della giornata') is not None
+        if n=='open':
+            def slots(tree):
+                return [x.get('text') for x in tree.iter('node') if x.get('text','').startswith('Programma numero') and xy(x)[0]<920][:3]
+            order=slots(root)
+            assert order==['Programma numero 00','Programma numero 01','Programma numero 02'],order
+            y=xy(find(root,'Programma numero 01'))[1]
+            sh('input','swipe',115,y,375,y+105,390)
+            screen('open-drift')
+            sh('input','swipe',480,y,815,y+51,420)
+            changed=screen('open-swiped',3)
+            assert slots(changed)==order and find(changed,'unread, Anna Rossi') is not None
+            assert find(changed,':id/mail_language$') is not None
+            tap(changed,'Programma numero 02')
+            nextmail=screen('open-selected',5)
+            assert slots(nextmail)==order and find(nextmail,'unread, Netflix') is None
+            record('OPEN PANE SWIPE DRIFT RESUME AND ORDER PASS')
     sh('input','keyevent','BACK')
     root=screen('back-inbox')
     if find(root,'Programma numero') is None:
@@ -236,6 +282,14 @@ def test():
         root=screen('first-chip' if i==0 else 'recipients',2)
         displayed=find(root,':id/to$').get('text','').replace(' ','').rstrip(',')
         assert displayed==','.join(addresses[:i+1]), 'Unexpected recipients before sending: '+displayed
+    x,y=xy(find(root,':id/send$|^Send$'))
+    sh('input','swipe',x,y,x,y,850)
+    later=screen('later')
+    assert find(later,'Invia più tardi|Send later') is not None
+    assert not Path('/tmp/fixture-envelope').exists()
+    sh('input','keyevent','BACK')
+    root=screen('later-canceled')
+    record('LONG PRESS SEND LATER PASS')
     tap(root,':id/send$|^Send$')
     after=screen('sent',5)
     for i in range(12):
