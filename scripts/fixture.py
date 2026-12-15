@@ -70,6 +70,8 @@ def test():
         return json.dumps(dict(type=protocol,host='127.0.0.1',port=port,connectionSecurity='NONE',authenticationType='PLAIN',username='prova@example.test',password='fixture',clientCertificateAlias=None))
     prefs({'accountUuids':uid,'description':'Posta di prova','email.0':'prova@example.test','name.0':'Ada','description.0':'Ada','accountNumber':0,'incomingServerSettings':server('imap',1143),'outgoingServerSettings':server('smtp',1025),'enabled':'true','displayCount':50,'automaticCheckIntervalMinutes':15})
     sh('logcat','-c')
+    if 'upgrade' in sys.argv:
+        prefs({'ringtone':'content://settings/system/notification_sound','ring':'true','notifyNewMail':'true'})
     launch()
     screen('first',3)
     stop()
@@ -90,6 +92,47 @@ def test():
         root=screen('closed-sync',9)
     assert find(root,'Programma numero') is not None,'No test mail'
     record('IMAP PASS')
+    if 'upgrade' in sys.argv:
+        def channel_has(uri):
+            lines=sh('dumpsys','notification','--noredact').splitlines()
+            return any('messages_channel_'+uid in l and 'NotificationChannel{' in l and uri in l and 'mDeleted=true' not in l for l in lines)
+        old='content://settings/system/notification_sound'
+        new='android.resource://it.antlook.app/raw/antlook_arrival'
+        assert channel_has(old),'Expected previous Android sound'
+        stop()
+        assert 'Success' in adb('install','-r','antlook.apk')
+        launch()
+        updated=screen('after-update')
+        assert find(updated,'Programma numero') is not None
+        assert channel_has(old),'Account sound changed during upgrade'
+        record('EXISTING SOUND AND MAIL RETAINED PASS')
+        def settings():
+            sh('am','start','-W','-n',pkg+'/com.fsck.k9.ui.settings.account.AccountSettingsActivity','--es','accountUuid',uid,'--es','startScreen','notifications')
+        settings()
+        tree=screen('settings-sound',2)
+        tap(tree,'^New mail ringtone$')
+        menu=screen('sound-picker')
+        tap(menu,'Mail arrival .* Chime')
+        screen('sound-selected',2)
+        sh('input','keyevent',4)
+        time.sleep(4)
+        assert channel_has(new),'Android channel did not change'
+        stop()
+        launch()
+        settings()
+        selected=screen('after-restart',2)
+        assert find(selected,'Mail arrival .* Chime') is not None and channel_has(new)
+        record('CHIME PICKER AND RESTART PASS')
+        sh('am','start','-W','-n',pkg+'/com.fsck.k9.ui.settings.general.GeneralSettingsActivity')
+        tools=screen('general-sound',2)
+        tap(tools,'^Sent mail sound$')
+        screen('sent-disabled')
+        assert 'value="false"' in sh('cat','/data/data/'+pkg+'/shared_prefs/mail-sounds.xml')
+        tap(tools,'^Sent mail sound$')
+        time.sleep(1)
+        assert 'value="true"' in sh('cat','/data/data/'+pkg+'/shared_prefs/mail-sounds.xml')
+        record('SENT SOUND SWITCH PASS')
+        return
     # Only inspect the synthetic account in this disposable emulator.
     channels=sh('dumpsys','notification','--noredact')
     channel=[line for line in channels.splitlines() if 'messages_channel_'+uid in line and 'NotificationChannel{' in line]
