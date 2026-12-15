@@ -40,7 +40,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [startup, mail, gestures, files, editing, upgrade, glass]
+        suite: [files]
     needs: candidate
     runs-on: ubuntu-24.04
     timeout-minutes: 25

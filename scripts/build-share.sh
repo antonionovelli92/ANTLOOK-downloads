@@ -13,8 +13,8 @@ cat > AndroidManifest.xml <<'XML'
     </application>
 </manifest>
 XML
-unzip -p "$GITHUB_WORKSPACE/sources.zip" 'ANTLOOK-*/legacy/ui/legacy/src/main/java/com/fsck/k9/ui/messagelist/MailPanelOptics.kt' | awk '/private const val SOURCE/{active=1; next} /"""/{active=0} active' > lens.agsl
-test -s lens.agsl
+unzip -p "$GITHUB_WORKSPACE/sources.zip" 'ANTLOOK-*/legacy/ui/legacy/src/main/java/com/fsck/k9/ui/messagelist/MailPanelOptics.kt' | awk '/"""/{active=!active;next} active' > lens.agsl
+grep -q "uniform float2 halfSize;" lens.agsl
 cat > Share.java <<'JAVA'
 package it.antlook.attachmentfixture;
 import android.app.Activity;
@@ -38,7 +38,7 @@ public class Share extends Activity {
         try {
             try(InputStream stream=getAssets().open("lens.agsl")) {
                 android.graphics.RuntimeShader shader=new android.graphics.RuntimeShader(new String(stream.readAllBytes(),"UTF-8"));
-                shader.setFloatUniform("frame",200f,300f,110f,200f);
+                shader.setFloatUniform("halfSize",110f,200f);
                 shader.setFloatUniform("radius",45f);
                 android.graphics.RenderEffect.createRuntimeShaderEffect(shader,"content");
             }
