@@ -46,6 +46,10 @@ def tap(root,pattern):
     sh('input','tap',*xy(node))
 def resize(w,h,night):
     sh('wm','size',str(w)+'x'+str(h));sh('wm','density',440);sh('cmd','uimode','night',night);time.sleep(3)
+def minimize(tree):
+    assert find(tree,':id/mail_minimize_tool$') is None
+    x,y=xy(find(tree,':id/toolbar$'))
+    sh('input','swipe',x,y-60,x,y+355,520)
 def test():
     resize(1248,1972,'no')
     launch()
@@ -108,11 +112,13 @@ def test():
         before=subjects(root)
         assert before[1].endswith("01")
         y=xy(find(root,'Programma numero 01'))[1]
-        sh('input','swipe',210,y,1120,y,450)
+        sh('input','swipe',125,y,485,y,490)
+        screen('swipe-partial')
+        sh('input','swipe',535,y,1045,y,440)
         changed=screen('marked-unread',2)
         assert subjects(changed)[:3]==before[:3], 'Unexpected change to arrival order'
         assert find(changed,'Unread · 14') is not None, 'Read state unchanged'
-        record('ARRIVAL ORDER PASS')
+        record('PARTIAL SWIPE AND ARRIVAL ORDER PASS')
         root=changed
         y=xy(find(root,'Programma numero'))[1]
         sh('input','swipe',1070,y,517,y+4,430)
@@ -161,6 +167,22 @@ def test():
         return
     tap(root,'Programma numero')
     root=screen('closed-reader',7)
+    assert find(root,':id/mail_language$') is not None, 'Missing English suggestion'
+    tap(root,'^More options$')
+    options=screen('reading-tools')
+    assert find(options,'Translate to Italian') is not None
+    sh('input','keyevent','BACK')
+    time.sleep(1)
+    tap(root,':id/mail_language$')
+    translated=screen('translation',12)
+    assert find(translated,':id/mail_excerpt$') is not None, 'Translation did not open'
+    if find(translated,'^Translation options$') is not None:
+        tap(translated,'^Translation options$')
+        fallback=screen('translation-options')
+        assert find(fallback,'Copy text') is not None
+        sh('input','keyevent','BACK')
+        time.sleep(1)
+    record('TRANSLATION UI PASS')
     for n,w,h,mode in [('open',2448,1848,'yes'),('vertical',1848,2448,'no'),('closed',1248,1972,'yes')]:
         resize(w,h,mode)
         root=screen(n+'-reading',2)
@@ -178,10 +200,15 @@ def test():
     tap(root,':id/message_content$')
     sh('input','text','Promemoria')
     root=screen('body')
+    sender=find(root,':id/reply_to_expander$')
+    recipient=find(root,':id/recipient_expander$')
+    assert sender is not None and recipient is not None
+    assert abs(xy(sender)[0]-xy(recipient)[0])<=1, 'Mismatched disclosure arrows'
+    record('ALIGNMENT PASS')
     resize(2448,1848,'yes')
     root=screen('opened-composer',2)
     assert find(root,'Weekend') is not None and find(root,'Promemoria') is not None
-    tap(root,':id/mail_minimize_tool$')
+    minimize(root)
     root=screen('draft',5)
     assert find(root,'Weekend') is not None
     tap(root,'^Compose$')
@@ -189,7 +216,7 @@ def test():
     tap(second,':id/subject$')
     sh('input','text','Viaggio')
     time.sleep(1)
-    tap(second,':id/mail_minimize_tool$')
+    minimize(second)
     stack=screen('stack',6)
     tap(stack,'^2 drafts$')
     choices=screen('choose-draft')
