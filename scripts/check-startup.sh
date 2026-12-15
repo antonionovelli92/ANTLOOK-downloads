@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 mkdir -p reports
-curl -fsSL --retry 3 https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.5.0/ANTLOOK-1.5.0.apk -o previous.apk
-echo 'b65e3f127ca657a40e48a18c475bac060e97b8246d4f32cbb226564f1518588d  previous.apk' | sha256sum --check
+curl -fsSL --retry 3 https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.6.0/ANTLOOK-1.6.0.apk -o previous.apk
+echo '2758da2b53caec0cff6cc5b027750ab5bd3eef2c97740e6dd60dc1c30a8f2bdb  previous.apk' | sha256sum --check
 adb install previous.apk | tee reports/previous-install.txt
 adb install -r antlook.apk | tee reports/install.txt
 adb shell dumpsys package it.antlook.app > reports/version.txt
-grep -Fq 'versionName=1.6.0' reports/version.txt
+grep -Fq 'versionName=1.7.0' reports/version.txt
 adb shell cmd package resolve-activity --brief -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d 'msauth://it.antlook.app/kd%2BXSkXN%2FPu63ITpkj8uCXpBXXw%3D' | tee reports/redirect.txt
 grep -Fq 'it.antlook.app/net.openid.appauth.RedirectUriReceiverActivity' reports/redirect.txt
 activity=$(adb shell cmd package resolve-activity --brief it.antlook.app | tail -n 1 | tr -d '\r')

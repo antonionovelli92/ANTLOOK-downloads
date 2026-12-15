@@ -1,30 +1,60 @@
-name: ANTLOOK 1.6.0 • Android 36
+name: ANTLOOK 1.7.0 • Android 36
 on:
   push:
+    branches: [main]
     paths:
-      - 'scripts/**'
+      - '.github/workflows/android-startup.yml'
+      - 'scripts/check-startup.sh'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write # GitHub requires push rights to read draft assets. No publishing.
+    steps:
+      - name: Check signed candidate before publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/releases" --jq '.[] | select(.tag_name == "v1.7.0" or (.draft and (.name | startswith("ANTLOOK 1.7.0 ")))) | .assets[] | [.name, .id] | @tsv' > /tmp/antlook-assets
+          asset() {
+            local id
+            id=$(awk -v file="$1" '$1==file {print $2}' /tmp/antlook-assets)
+            [[ "$id" =~ ^[0-9]+$ ]]
+            gh api "repos/$GITHUB_REPOSITORY/releases/assets/$id" -H "Accept: application/octet-stream" > "$2"
+          }
+          asset ANTLOOK-1.7.0.apk antlook.apk
+          asset ANTLOOK-1.7.0-sorgenti.zip sources.zip
+          echo '8f2e831d52a780878e1e180c76e97e41aec8a78982f0c940ef84897aa62578b6  antlook.apk' | sha256sum --check
+          echo '9ed46f14f0314b01ff70fed4c32b0a47e24ba183fecc0d1d570dd9a2fea2f8b7  sources.zip' | sha256sum --check
+      - uses: actions/cache/save@v4
+        with:
+          key: antlook-signed-${{ github.run_id }}
+          path: |
+            antlook.apk
+            sources.zip
   startup:
     strategy:
       fail-fast: false
       matrix:
         suite: [startup, mail, gestures, files, editing]
+    needs: candidate
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - name: Check signed release and sources
-        run: |
-          set -euo pipefail
-          curl -fsSL --retry 3 -o antlook.apk https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.6.0/ANTLOOK-1.6.0.apk
-          curl -fsSL --retry 3 -o sources.zip https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.6.0/ANTLOOK-1.6.0-sorgenti.zip
-          echo '2758da2b53caec0cff6cc5b027750ab5bd3eef2c97740e6dd60dc1c30a8f2bdb  antlook.apk' | sha256sum --check
-          echo '4830420e4b3ecf8ae0193f677fd496969e50ef9614a896d24b27bdb24cbe0979  sources.zip' | sha256sum --check
+      - uses: actions/cache/restore@v4
+        with:
+          fail-on-cache-miss: true
+          key: antlook-signed-${{ github.run_id }}
+          path: |
+            antlook.apk
+            sources.zip
       - name: Build isolated Android Keystore check
         if: matrix.suite == 'startup'
         run: bash scripts/build-vault-check.sh
@@ -55,3 +85,33 @@ jobs:
           name: android36-${{ matrix.suite }}
           path: reports/
           retention-days: 7
+  attachment_provider:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    needs: candidate
+    steps:
+      - uses: actions/cache/restore@v4
+        with:
+          fail-on-cache-miss: true
+          key: antlook-signed-${{ github.run_id }}
+          path: |
+            antlook.apk
+            sources.zip
+      - name: Exercise Android FileProvider with POSIX paths and verify chip geometry
+        run: |
+          set -euo pipefail
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          echo '9ed46f14f0314b01ff70fed4c32b0a47e24ba183fecc0d1d570dd9a2fea2f8b7  sources.zip' | sha256sum --check
+          unzip -q sources.zip
+          cd ANTLOOK-1.7.0
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;37.0.0"
+          sed -i 's/\r$//' gradlew
+          for delay in 10 40 90; do
+            bash gradlew -Pci=true --max-workers=3 --no-daemon --console=plain -Dorg.gradle.jvmargs="-Xmx8g -Dfile.encoding=UTF-8" :legacy:ui:legacy:testDebugUnitTest --tests '*AttachmentControllerTest' --tests '*RecipientTokenLayoutTest' > "$RUNNER_TEMP/check.log" 2>&1 && break
+            tail -35 "$RUNNER_TEMP/check.log"
+            grep -qE '429|Too Many Requests|502 Bad Gateway|503 Service' "$RUNNER_TEMP/check.log" || exit 1
+            sleep "$delay"
+          done
+          grep 'BUILD SUCCESSFUL' "$RUNNER_TEMP/check.log"
+          grep '<testsuite ' legacy/ui/legacy/build/test-results/testDebugUnitTest/TEST-*.xml | cut -c1-310

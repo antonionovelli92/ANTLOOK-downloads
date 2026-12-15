@@ -90,6 +90,11 @@ def test():
         root=screen('closed-sync',9)
     assert find(root,'Programma numero') is not None,'No test mail'
     record('IMAP PASS')
+    # Only inspect the synthetic account in this disposable emulator.
+    channels=sh('dumpsys','notification','--noredact')
+    channel=[line for line in channels.splitlines() if 'messages_channel_'+uid in line and 'NotificationChannel{' in line]
+    assert any('android.resource://it.antlook.app/raw/antlook_arrival' in line for line in channel), 'Arrival chime missing from new account'
+    record('DEFAULT MAIL SOUND PASS')
     assert all(find(root,'^'+name+'$') is not None for name in ['Netflix','Samsung','NBA']), 'Missing branded senders'
     assert find(root,'lid=example|cid=sport') is None, 'Tracking shown in mailbox'
     record('SENDERS PASS')
@@ -237,6 +242,14 @@ def test():
     tap(root,'Programma numero')
     root=screen('closed-reader',7)
     assert find(root,':id/mail_language$') is not None, 'Missing English suggestion'
+    def controls(tree):
+        left=find(tree,':id/mail_digest$')
+        right=find(tree,':id/mail_language$')
+        assert left is not None and right is not None
+        a,b=[list(map(int,re.findall(r'\d+',view.get('bounds')))) for view in (left,right)]
+        assert a[1::2]==b[1::2] and a[2]<=b[0],(a,b)
+    controls(root)
+    record('READING BAR ALIGNMENT PASS')
     tap(root,'^More options$')
     options=screen('reading-tools')
     assert find(options,'Translate to Italian') is not None
@@ -245,6 +258,9 @@ def test():
     tap(root,':id/mail_digest$')
     digest=screen('digest',2)
     assert 'meeting' in find(digest,':id/mail_excerpt$').get('text','').lower()
+    assert find(digest,':id/mail_overview_label$') is not None
+    assert '×' not in find(digest,':id/mail_excerpt$').get('text','')
+    controls(digest)
     record('INLINE SUMMARY PASS')
     tap(digest,':id/mail_digest$')
     time.sleep(1)
@@ -264,6 +280,7 @@ def test():
         root=screen(n+'-reading',2)
         assert find(root,'Programma numero|Programma della giornata') is not None
         if n=='open':
+            controls(root)
             def slots(tree):
                 return [x.get('text') for x in tree.iter('node') if x.get('text','').startswith('Programma numero') and xy(x)[0]<920][:3]
             order=slots(root)
