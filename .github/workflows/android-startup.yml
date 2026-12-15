@@ -35,6 +35,55 @@ jobs:
           path: |
             antlook.apk
             sources.zip
+  startup:
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: ["editing"]
+    needs: candidate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@v4
+        with:
+          fail-on-cache-miss: true
+          key: antlook-signed-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            antlook.apk
+            sources.zip
+      - name: Build isolated Android Keystore check
+        if: matrix.suite == 'startup'
+        run: bash scripts/build-vault-check.sh
+      - name: Build attachment fixture
+        if: matrix.suite == 'files'
+        run: bash scripts/build-share.sh
+      - name: Prepare disposable loopback mailbox
+        if: matrix.suite != 'startup'
+        run: bash scripts/test-mail.sh
+      - name: Enable emulator KVM on disposable runner
+        run: |
+          sudo chmod 666 /dev/kvm
+      - name: Install and launch release on Android 36
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7_pro
+          ram-size: 3072M
+          disable-animations: false
+          emulator-boot-timeout: 600
+          script: bash scripts/check-${{ matrix.suite }}.sh
+      - name: Save screenshots and logs
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: android36-${{ matrix.suite }}
+          path: reports/
+          retention-days: 7
   attachment_provider:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
@@ -56,6 +105,7 @@ jobs:
           unzip -q sources.zip
           cd ANTLOOK-1.6.0
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;37.0.0"
+          sed -i 's/\r$//' gradlew
           bash gradlew -Pci=true --max-workers=3 --no-daemon --console=plain -Dorg.gradle.jvmargs="-Xmx8g -Dfile.encoding=UTF-8" :legacy:ui:legacy:testDebugUnitTest --tests '*AttachmentControllerTest' --tests '*RecipientTokenLayoutTest' > "$RUNNER_TEMP/check.log" 2>&1 || { tail -100 "$RUNNER_TEMP/check.log"; exit 1; }
           grep 'BUILD SUCCESSFUL' "$RUNNER_TEMP/check.log"
           grep '<testsuite ' legacy/ui/legacy/build/test-results/testDebugUnitTest/TEST-*.xml | cut -c1-310

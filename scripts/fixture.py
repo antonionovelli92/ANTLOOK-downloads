@@ -94,6 +94,52 @@ def test():
     assert find(root,'lid=example|cid=sport') is None, 'Tracking shown in mailbox'
     record('SENDERS PASS')
     assert find(root,'═════') is None
+    if 'editing' in sys.argv:
+        tap(root,'^Voice search$')
+        permission=screen('mic-permission',2)
+        if find(permission,':id/permission_deny_button$') is not None:
+            tap(permission,':id/permission_deny_button$')
+        fallback=screen('mic-declined',3)
+        assert find(fallback,'^Search$') is not None and find(fallback,'^Google$') is None
+        record('MIC PERMISSION FALLBACK PASS')
+        stop()
+        launch()
+        root=screen('restart')
+        tap(root,'^Compose$')
+        root=screen('new-draft',3)
+        tap(root,':id/subject$')
+        sh('input','text','Prova')
+        root=screen('editing-subject')
+        tap(root,':id/message_content$')
+        sh('input','text','Ciao%s%sAda')
+        root=screen('text-draft')
+        tap(root,':id/mail_text_tool$')
+        tools=screen('text-tools')
+        tap(tools,'Fix spacing')
+        fixed=screen('fixed-text',2)
+        assert find(fixed,'^Ciao Ada$') is not None
+        tap(fixed,':id/mail_text_tool$')
+        tools=screen('text-list')
+        tap(tools,'Bulleted list')
+        body=screen('bullets')
+        assert find(body,'• Ciao Ada') is not None
+        record('TEXT TOOLS PASS')
+        minimize(body)
+        root=screen('minimized',6)
+        tap(root,'^Prova$')
+        saved=screen('saved-again',4)
+        assert find(saved,'• Ciao Ada') is not None
+        tap(saved,'^More options$')
+        more=screen('editor-menu')
+        tap(more,'^Delete draft$')
+        confirm=screen('confirm-delete',2)
+        choices=[n for n in confirm.iter('node') if n.get('text')=='Delete draft' and n.get('clickable')=='true']
+        if choices:sh('input','tap',*xy(choices[-1]))
+        inbox=screen('after-delete',6)
+        assert find(inbox,'Programma numero') is not None and find(inbox,'^Prova$') is None
+        assert not Path('/tmp/fixture-envelope').exists()
+        record('DRAFT DELETE PASS')
+        return
     if 'files' in sys.argv:
         import email,email.policy,base64
         sh('am','start','-W','-n','it.antlook.attachmentfixture/.Share')
