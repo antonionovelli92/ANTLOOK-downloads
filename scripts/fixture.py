@@ -158,6 +158,38 @@ def test():
     assert find(root,'lid=example|cid=sport') is None, 'Tracking shown in mailbox'
     record('SENDERS PASS')
     assert find(root,'═════') is None
+    if 'glass' in sys.argv:
+        for mode,night in [('light','no'),('dark','yes')]:
+            resize(1248,1972,night)
+            base=screen(mode+'-base',3)
+            tap(base,'^More options$')
+            menu=screen(mode+'-overflow')
+            tap(menu,'^Sort by')
+            nested=screen(mode+'-sort')
+            assert find(nested,'Date|Arrival|Sender') is not None
+            sh('input','keyevent','BACK')
+            time.sleep(1)
+            tap(base,'^Filter messages,')
+            filtered=screen(mode+'-filtered',2)
+            tap(filtered,'^Filtered by$')
+            filters=screen(mode+'-filters')
+            header=find(filters,'^Filters$')
+            assert header is not None
+            x,y=xy(header)
+            # Pause partway through dragging the title. Capture only this synthetic mailbox.
+            proc=subprocess.Popen(['adb','shell','input','swipe',str(x),str(y),str(x),str(y+1280),'5400'])
+            try:
+                for step in (1,2):
+                    time.sleep(1.7)
+                    (d/(mode+'-pull-'+str(step)+'.png')).write_bytes(subprocess.check_output(['adb','exec-out','screencap','-p'],timeout=12))
+            finally:
+                assert proc.wait(timeout=12)==0
+            closed=screen(mode+'-released',2)
+            assert find(closed,'^Filters$') is None and find(closed,'^Turn off filters$') is not None
+            tap(closed,'^Turn off filters$')
+            time.sleep(2)
+            record(mode+' MENU SUBMENU AND DRAG PASS')
+        return
     if 'editing' in sys.argv:
         tap(root,'^Voice search$')
         permission=screen('mic-permission',2)
@@ -188,6 +220,26 @@ def test():
         body=screen('bullets')
         assert find(body,'• Ciao Ada') is not None
         record('TEXT TOOLS PASS')
+        tap(body,':id/mail_undo_tool$')
+        undone=screen('undo-text')
+        assert find(undone,'^Ciao Ada$') is not None
+        tap(undone,':id/mail_redo_tool$')
+        body=screen('redo-text')
+        assert find(body,'• Ciao Ada') is not None
+        record('UNDO AND REDO PASS')
+        tap(body,':id/mail_attach_tool$')
+        attach=screen('attachments-menu')
+        assert find(attach,'Attach file|Attach a file') is not None
+        sh('input','keyevent','BACK')
+        time.sleep(1)
+        area=screen('after-attach-menu')
+        tap(area,':id/mail_photos_tool$')
+        picker=screen('photo-library',4)
+        assert any('photopicker' in n.get('package','').lower() or 'providers.media' in n.get('package','').lower() or 'documentsui' in n.get('package','').lower() for n in picker.iter('node'))
+        sh('input','keyevent','BACK')
+        body=screen('back-from-photos',3)
+        assert find(body,'• Ciao Ada') is not None
+        record('ATTACHMENT MENU AND PHOTO PICKER PASS')
         minimize(body)
         root=screen('minimized',6)
         tap(root,'^Prova$')
