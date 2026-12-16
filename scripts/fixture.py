@@ -552,6 +552,17 @@ def test():
     tap(form,'Save and insert')
     root=screen('signature-inserted',3)
     assert find(root,'FirmaAntlook21') is not None
+    signature=find(root,':id/(upper|lower)_signature$')
+    assert signature is not None
+    def edges(node):return list(map(int,re.findall(r'\d+',node.get('bounds'))))
+    marker=edges(signature)
+    message=edges(find(root,':id/message_content$'))
+    assert abs(marker[0]-message[0])<=1 and marker[1]>=message[3], 'Signature outside composer column'
+    if find(root,':id/reply_to_expander$') is None or marker[3]>edges(find(root,':id/mail_attach_tool$'))[1]:
+        assert 'mInputShown=true' in sh('dumpsys','input_method')
+        sh('input','keyevent','BACK')
+        root=screen('signature-no-keyboard',2)
+        assert find(root,'FirmaAntlook21') is not None
     record('SIGNATURE INSERT PASS')
     sender=find(root,':id/reply_to_expander$')
     recipient=find(root,':id/recipient_expander$')
