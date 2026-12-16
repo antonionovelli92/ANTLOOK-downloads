@@ -41,6 +41,7 @@ for i in range(25):
     m["To"]="prova@example.test"
     m["Subject"]="Programma numero %02d"%i
     m["Date"]=formatdate(time.time()-60*i)
+    if i==0 and os.getenv('SUITE')=='organize':m['List-Unsubscribe']='<https://newsletter.example.test/leave>'
     m["Message-ID"]="<mail%d@example.test>"%i
     m.set_content("Incontro sabato ═══════════════ ( ? lid=example&cid=sport:news:mail ) ( ?lid=two&cid=sport ) alle 10" if i==4 else "Ciao Ada, ci vediamo sabato alle 10? Ti mando il programma della giornata. A presto!")
     if i==0:
