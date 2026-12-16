@@ -28,8 +28,8 @@ jobs:
           }
           asset ANTLOOK-1.12.0.apk antlook.apk
           asset ANTLOOK-1.12.0-sorgenti.zip sources.zip
-          echo 'c1a5f8cf5b18ad4785c435ae2a5fe706678e6f2a1ac4f011a8359ab95339ae17  antlook.apk' | sha256sum --check
-          echo '6f7ea3122414186a542a3f710385b475197c2515eee4af381863aeb8828e8878  sources.zip' | sha256sum --check
+          echo '53da9aad84e600d76088786d72cc10d8e247c678c2599a6d7c594a7ee7a17d32  antlook.apk' | sha256sum --check
+          echo '58c948cae0507e8a71abb8edead64584b14ed7c6097c5646a42170ec4922ed2d  sources.zip' | sha256sum --check
           python3 - <<'PY'
           from zipfile import ZipFile
           with ZipFile('antlook.apk') as apk:
