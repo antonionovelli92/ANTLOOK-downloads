@@ -1,4 +1,4 @@
-name: ANTLOOK 1.10.0 • Android 36 • Integrità copia PDF
+name: ANTLOOK 1.10.0 • Android 36 • Lettore PDF e firma
 on:
   push:
     branches: [main]
@@ -28,8 +28,8 @@ jobs:
           }
           asset ANTLOOK-1.10.0.apk antlook.apk
           asset ANTLOOK-1.10.0-sorgenti.zip sources.zip
-          echo '7d00e8a883a8b0ee7c9b7218a345825759a617ed331000cc269cab75446ece89  antlook.apk' | sha256sum --check
-          echo '4543b8862e6dd9eeff72d176dabfc2499dd6e49fcbac0bb4e155b0816522ff49  sources.zip' | sha256sum --check
+          echo 'eb0e65e4d9323b8f24595a04a3d4ed31cc91de579d8898cedced5c5748aad50c  antlook.apk' | sha256sum --check
+          echo '7380a15582e0756dea116c6ccf4125befb0acf7f2b9f58b891781cb314e0f0fe  sources.zip' | sha256sum --check
       - uses: actions/cache/save@v4
         with:
           key: antlook-signed-${{ github.run_id }}
@@ -40,7 +40,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [pdf]
+        suite: [startup, mail, gestures, files, editing, upgrade, glass, selection, pdf]
     needs: candidate
     runs-on: ubuntu-24.04
     timeout-minutes: 25

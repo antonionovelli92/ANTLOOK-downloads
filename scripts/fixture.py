@@ -576,6 +576,8 @@ def test():
     resize(2448,1848,'yes')
     root=screen('opened-composer',2)
     check_compose_edges(root)
+    assert find(root,'FirmaAntlook21') is not None, 'Signature not visible after opening Fold'
+    record('SIGNATURE VISIBLE ON RESIZE PASS')
     assert find(root,'Weekend') is not None and find(root,'Promemoria') is not None
     minimize(root)
     root=screen('draft',5)
@@ -594,6 +596,7 @@ def test():
     tap(choices,'Weekend')
     root=screen('restored',4)
     assert find(root,'Weekend') is not None and find(root,'Promemoria') is not None
+    assert find(root,'FirmaAntlook21') is not None, 'Missing signature on draft recovery'
     record('DRAFT PASS')
     tap(root,':id/to$')
     addresses=['uno@example.test','due@example.test']
