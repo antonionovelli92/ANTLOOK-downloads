@@ -1,67 +1,31 @@
-name: ANTLOOK 1.12.0 • Android 36 • Foto e revisione in italiano
+name: ANTLOOK 1.12.0 • Android 36
 on:
   push:
     branches: [main]
     paths:
-      - '.github/workflows/android-startup.yml'
-      - 'scripts/check-startup.sh'
+      - 'scripts/**'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  candidate:
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write # GitHub requires push rights to read draft assets. No publishing.
-    steps:
-      - name: Check signed candidate before publication
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/releases" --jq '.[] | select(.tag_name == "v1.12.0" or (.draft and (.name | startswith("ANTLOOK 1.12.0 ")))) | .assets[] | [.name, .id] | @tsv' > /tmp/antlook-assets
-          asset() {
-            local id
-            id=$(awk -v file="$1" '$1==file {print $2}' /tmp/antlook-assets)
-            [[ "$id" =~ ^[0-9]+$ ]]
-            gh api "repos/$GITHUB_REPOSITORY/releases/assets/$id" -H "Accept: application/octet-stream" > "$2"
-          }
-          asset ANTLOOK-1.12.0.apk antlook.apk
-          asset ANTLOOK-1.12.0-sorgenti.zip sources.zip
-          echo '53da9aad84e600d76088786d72cc10d8e247c678c2599a6d7c594a7ee7a17d32  antlook.apk' | sha256sum --check
-          echo '58c948cae0507e8a71abb8edead64584b14ed7c6097c5646a42170ec4922ed2d  sources.zip' | sha256sum --check
-          python3 - <<'PY'
-          from zipfile import ZipFile
-          with ZipFile('antlook.apk') as apk:
-              dex = b''.join(apk.read(n) for n in apk.namelist() if n.endswith('.dex'))
-              assert b'dbc09fdf-3541-4336-9940-d0972a2da0a6' in dex, 'Missing Microsoft public client identifier'
-              assert b'msauth://it.antlook.app/kd%2BXSkXN%2FPu63ITpkj8uCXpBXXw%3D' in dex, 'Wrong Microsoft redirect'
-          PY
-      - uses: actions/cache/save@v4
-        with:
-          key: antlook-signed-${{ github.run_id }}
-          path: |
-            antlook.apk
-            sources.zip
   startup:
     strategy:
       fail-fast: false
       matrix:
         suite: [startup, mail, gestures, files, editing, upgrade, glass, selection, pdf, organize]
-    needs: candidate
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - uses: actions/cache/restore@v4
-        with:
-          fail-on-cache-miss: true
-          key: antlook-signed-${{ github.run_id }}
-          path: |
-            antlook.apk
-            sources.zip
+      - name: Check signed release and sources
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o antlook.apk https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.12.0/ANTLOOK-1.12.0.apk
+          curl -fsSL --retry 3 -o sources.zip https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.12.0/ANTLOOK-1.12.0-sorgenti.zip
+          echo '53da9aad84e600d76088786d72cc10d8e247c678c2599a6d7c594a7ee7a17d32  antlook.apk' | sha256sum --check
+          echo '58c948cae0507e8a71abb8edead64584b14ed7c6097c5646a42170ec4922ed2d  sources.zip' | sha256sum --check
       - name: Check test script syntax
         run: python3 -m py_compile scripts/fixture.py
       - name: Build isolated Android Keystore check
