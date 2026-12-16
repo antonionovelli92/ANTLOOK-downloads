@@ -27,6 +27,23 @@ for scenario in phone:1248x1972:440 phone-landscape:1972x1248:440 expanded:2448x
   adb pull /sdcard/antlook-startup.png "reports/$name.png"
   adb shell uiautomator dump /sdcard/antlook-ui.xml
   adb pull /sdcard/antlook-ui.xml "reports/$name-ui.xml"
+  # The Android 36 emulator occasionally stalls its launcher after resizing.
+  # Only wait for Pixel Launcher. A stall in the app under test must fail.
+  if grep -Fq "Pixel Launcher isn't responding" "reports/$name-ui.xml"; then
+    python3 - "$name" <<'PY'
+import re, subprocess, sys, xml.etree.ElementTree as ET
+root = ET.parse(f"reports/{sys.argv[1]}-ui.xml")
+button = next(n for n in root.iter('node') if n.get('resource-id') == 'android:id/aerr_wait')
+x,y,r,b = map(int,re.findall(r'\d+',button.get('bounds')))
+subprocess.run(['adb','shell','input','tap',str((x+r)//2),str((y+b)//2)],check=True)
+PY
+    sleep 3
+    adb shell uiautomator dump /sdcard/antlook-ui.xml
+    adb pull /sdcard/antlook-ui.xml "reports/$name-ui.xml"
+    adb shell screencap -p /sdcard/antlook-startup.png
+    adb pull /sdcard/antlook-startup.png "reports/$name.png"
+    adb logcat -d -b crash > "reports/$name-crash.txt"
+  fi
   grep -q 'Status: ok' "reports/$name-launch.txt"
   if grep -Eq 'FATAL EXCEPTION|Fatal signal' "reports/$name-crash.txt"; then exit 1; fi
   grep -Eq 'ResumedActivity[:=].*it.antlook.app' "reports/$name-activities.txt"
