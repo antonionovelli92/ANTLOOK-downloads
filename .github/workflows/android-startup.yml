@@ -19,11 +19,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/releases" --jq '.[] | select(.tag_name == "v1.12.0" or (.draft and (.name | startswith("ANTLOOK 1.12.0 ")))) | .assets[] | [.name, .id] | @tsv' > /tmp/antlook-assets
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.tag_name == "v1.12.0" or (.draft and ((.name // "") | startswith("ANTLOOK 1.12.0 ")))) | .assets[] | [.name, .id] | @tsv' > /tmp/antlook-assets
+          grep -c '^ANTLOOK-1.12.0' /tmp/antlook-assets || true
           asset() {
             local id
             id=$(awk -v file="$1" '$1==file {print $2}' /tmp/antlook-assets)
-            [[ "$id" =~ ^[0-9]+$ ]]
+            [[ "$id" =~ ^[0-9]+$ ]] || { echo "Missing or duplicate attachment $1"; exit 1; }
             gh api "repos/$GITHUB_REPOSITORY/releases/assets/$id" -H "Accept: application/octet-stream" > "$2"
           }
           asset ANTLOOK-1.12.0.apk antlook.apk
