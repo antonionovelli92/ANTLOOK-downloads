@@ -1,8 +1,16 @@
 # ANTLOOK · Android
 
-[Scarica ANTLOOK 1.9.1 per Android](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.9.1/ANTLOOK-1.9.1.apk)
+[Scarica ANTLOOK 1.10.0 per Android](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.10.0/ANTLOOK-1.10.0.apk)
 
-L’APK aggiorna 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.3.0, 1.4.0, 1.5.0, 1.6.0, 1.7.0, 1.8.0 e 1.9.0 mantenendo la stessa firma. Per Hotmail e Outlook inserisci l’indirizzo completo, tocca Successivo e poi Accedi. Completa il login sulla pagina Microsoft. Controlla che l’accesso IMAP sia attivo in [Outlook.com](https://support.microsoft.com/it-it/outlook/pop-imap-and-smtp-settings-for-outlook-com).
+L’APK aggiorna 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.3.0, 1.4.0, 1.5.0, 1.6.0, 1.7.0, 1.8.0, 1.9.0 e 1.9.1 mantenendo la stessa firma. Per Hotmail e Outlook inserisci l’indirizzo completo, tocca Successivo e poi Accedi. Completa il login sulla pagina Microsoft. Controlla che l’accesso IMAP sia attivo in [Outlook.com](https://support.microsoft.com/it-it/outlook/pop-imap-and-smtp-settings-for-outlook-com).
+
+## 1.10.0 · PDF e firma
+
+- Tocca **Vedi** su una mail con un solo PDF. Usa il doppio tocco o due dita per ingrandire la pagina. La cartella salva una copia e il pulsante di esportazione apre il selettore Android. L’anteprima interna è disponibile da Android 9. I PDF protetti possono richiedere un lettore esterno.
+- Dalla graffetta scegli **Inserisci firma**. Puoi salvare il testo per il singolo mittente, attivarlo per i nuovi messaggi o rimuoverlo soltanto dal messaggio corrente.
+- Il lettore prepara il motore web all’apertura della lista e mostra il primo contenuto disponibile anche mentre si caricano le immagini. Barra di ricerca, controlli di scrittura e menu condividono la rifrazione ai bordi e la risposta al tocco.
+
+[Prove su Android 36](https://github.com/antonionovelli92/ANTLOOK-downloads/actions/runs/49761245856)
 
 ## 1.9.1 · Composizione e invio
 
@@ -133,6 +141,6 @@ Da Android 12 con accelerazione hardware la sfocatura dietro la barra di ricerca
 
 La verifica della versione 1.4.0 include [aggiornamento e avvio](https://github.com/antonionovelli92/ANTLOOK-downloads/actions/runs/49388121412/job/152004752546), [gesti e filtri](https://github.com/antonionovelli92/ANTLOOK-downloads/actions/runs/49388121412/job/152004752487) e [posta e bozze](https://github.com/antonionovelli92/ANTLOOK-downloads/actions/runs/49389310610). La prova usa un emulatore Android 36 e una casella IMAP di prova. La consegna a schermo spento e la sincronizzazione con Hotmail vanno verificate sul dispositivo. L’accesso Google resta da configurare.
 
-[APK, checksum e archivio completo dei sorgenti](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/tag/v1.9.1)
+[APK, checksum e archivio completo dei sorgenti](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/tag/v1.10.0)
 
-Basato su Thunderbird Android e K-9 Mail. Le licenze sono incluse nel file ANTLOOK-1.9.1-sorgenti.zip.
+Basato su Thunderbird Android e K-9 Mail. Le licenze sono incluse nel file ANTLOOK-1.10.0-sorgenti.zip.
