@@ -192,6 +192,35 @@ def test():
     assert find(root,'lid=example|cid=sport') is None, 'Tracking shown in mailbox'
     record('SENDERS PASS')
     assert find(root,'═════') is None
+    if 'pdf' in sys.argv:
+        tap(root,'Programma numero 00')
+        message=screen('pdf-message',4)
+        tap(message,':id/view_all_attachments$|^View$')
+        document=screen('pdf-first',5)
+        assert find(document,'Page 1 of 2') is not None, 'First PDF page unavailable'
+        tap(document,'^Next page$')
+        page2=screen('pdf-second',2)
+        assert find(page2,'Page 2 of 2') is not None
+        resize(2448,1848,'yes')
+        opened=screen('pdf-fold',4)
+        assert find(opened,'Page 2 of 2') is not None, 'Page lost on resize'
+        tap(opened,'^Previous page$')
+        first=screen('pdf-fold-first',2)
+        assert find(first,'Page 1 of 2') is not None
+        record('PDF PAGES AND RESIZE PASS')
+        tap(first,'^Save a copy$')
+        create=screen('pdf-save',4)
+        assert find(create,'programma.pdf') is not None
+        sh('input','keyevent','BACK')
+        preview=screen('pdf-back',2)
+        if find(preview,'Open with') is None:
+            sh('input','keyevent','BACK')
+            preview=screen('pdf-back-again',2)
+        tap(preview,'^Open with')
+        chooser=screen('pdf-open-with',3)
+        assert find(chooser,'Page 1 of 2') is None
+        record('PDF DOCUMENT PICKER AND CHOOSER PASS')
+        return
     if 'selection' in sys.argv:
         channel_lines=sh('dumpsys','notification','--noredact').splitlines()
         assert any('messages_channel_'+uid in line and 'NotificationChannel{' in line and 'mImportance=4' in line and 'mDeleted=true' not in line for line in channel_lines),'No high importance channel for this new mailbox'
@@ -509,6 +538,21 @@ def test():
     tap(root,':id/message_content$')
     sh('input','text','Promemoria')
     root=screen('body')
+    tap(root,':id/mail_attach_tool$')
+    menu=screen('signature-menu')
+    tap(menu,'^Insert signature$')
+    form=screen('signature-editor',2)
+    entry=next(n for n in form.iter('node') if 'EditText' in n.get('class',''))
+    sh('input','tap',*xy(entry))
+    time.sleep(1)
+    sh('input','keycombination','KEYCODE_CTRL_LEFT','KEYCODE_A')
+    sh('input','text','FirmaAntlook21')
+    form=screen('signature-filled')
+    assert find(form,'FirmaAntlook21') is not None
+    tap(form,'Save and insert')
+    root=screen('signature-inserted',3)
+    assert find(root,'FirmaAntlook21') is not None
+    record('SIGNATURE INSERT PASS')
     sender=find(root,':id/reply_to_expander$')
     recipient=find(root,':id/recipient_expander$')
     assert sender is not None and recipient is not None
@@ -571,6 +615,11 @@ def test():
     dest=Path('/tmp/fixture-envelope').read_text()
     assert 'UNO@EXAMPLE.TEST' in dest and 'DUE@EXAMPLE.TEST' in dest, dest
     record('SMTP TWO RECIPIENTS PASS')
+    import email, email.policy
+    sent=email.message_from_bytes(Path('/tmp/fixture-message').read_bytes(),policy=email.policy.default)
+    message=sent.get_body(preferencelist=('plain','html')).get_content()
+    assert message.count('FirmaAntlook21')==1, 'Expected exactly one signature in restored draft'
+    record('SIGNATURE DRAFT AND SMTP PASS')
 try:
     test()
 finally:
