@@ -1,4 +1,4 @@
-name: ANTLOOK 1.12.0 • Android 36 • Caselle e revisione del testo
+name: ANTLOOK 1.12.0 • Android 36 • Foto e revisione in italiano
 on:
   push:
     branches: [main]
