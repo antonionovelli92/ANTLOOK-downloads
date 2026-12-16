@@ -1,8 +1,18 @@
 # ANTLOOK · Android
 
-[Scarica ANTLOOK 1.10.0 per Android](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.10.0/ANTLOOK-1.10.0.apk)
+[Scarica ANTLOOK 1.11.0 per Android](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.11.0/ANTLOOK-1.11.0.apk)
 
-L’APK aggiorna 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.3.0, 1.4.0, 1.5.0, 1.6.0, 1.7.0, 1.8.0, 1.9.0 e 1.9.1 mantenendo la stessa firma. Per Hotmail e Outlook inserisci l’indirizzo completo, tocca Successivo e poi Accedi. Completa il login sulla pagina Microsoft. Controlla che l’accesso IMAP sia attivo in [Outlook.com](https://support.microsoft.com/it-it/outlook/pop-imap-and-smtp-settings-for-outlook-com).
+L’APK aggiorna 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.3.0, 1.4.0, 1.5.0, 1.6.0, 1.7.0, 1.8.0, 1.9.0, 1.9.1 e 1.10.0 mantenendo la stessa firma. Per Hotmail e Outlook inserisci l’indirizzo completo, tocca Successivo e poi Accedi. Completa il login sulla pagina Microsoft. Controlla che l’accesso IMAP sia attivo in [Outlook.com](https://support.microsoft.com/it-it/outlook/pop-imap-and-smtp-settings-for-outlook-com).
+
+## 1.11.0 · Profili e promemoria
+
+- Apri il menu laterale e tocca **Foto profilo**. Puoi scegliere una foto per ogni casella o ripristinare le iniziali. Con Hotmail e Outlook puoi anche scegliere **Importa da Microsoft**. L’importazione chiede accesso al profilo, verifica l’indirizzo e salva una copia privata sul dispositivo. Ripeti l’importazione se cambi foto.
+- **Promemoria** riunisce i messaggi in programma e quelli già scaduti. Tocca il messaggio per riaprirlo oppure i tre puntini per cambiare l’orario o rimuovere il promemoria. I promemoria rimangono su questo dispositivo.
+- Scorri una riga di posta per vedere le azioni. Puoi riprendere il gesto mentre si aprono i pulsanti. Nel menu **Aa** trovi anche il comando per mettere la maiuscola a inizio frase.
+- **Annulla iscrizione** appare sulle mailing list con un collegamento compatibile e mostra la destinazione prima di procedere. Nella posta indesiderata puoi riportare la mail in Entrata. Il filtraggio automatico resta affidato al gestore della casella.
+- La ricerca vocale usa un feedback tattile e prova a fornire direttamente l’audio al riconoscitore locale da Android 13. Il servizio installato può ancora emettere un segnale. ANTLOOK non modifica il volume del telefono.
+
+[Prove su Android 36](https://github.com/antonionovelli92/ANTLOOK-downloads/actions/runs/49824407792)
 
 ## 1.10.0 · PDF e firma
 
@@ -141,6 +151,6 @@ Da Android 12 con accelerazione hardware la sfocatura dietro la barra di ricerca
 
 La verifica della versione 1.4.0 include [aggiornamento e avvio](https://github.com/antonionovelli92/ANTLOOK-downloads/actions/runs/49388121412/job/152004752546), [gesti e filtri](https://github.com/antonionovelli92/ANTLOOK-downloads/actions/runs/49388121412/job/152004752487) e [posta e bozze](https://github.com/antonionovelli92/ANTLOOK-downloads/actions/runs/49389310610). La prova usa un emulatore Android 36 e una casella IMAP di prova. La consegna a schermo spento e la sincronizzazione con Hotmail vanno verificate sul dispositivo. L’accesso Google resta da configurare.
 
-[APK, checksum e archivio completo dei sorgenti](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/tag/v1.10.0)
+[APK, checksum e archivio completo dei sorgenti](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/tag/v1.11.0)
 
-Basato su Thunderbird Android e K-9 Mail. Le licenze sono incluse nel file ANTLOOK-1.10.0-sorgenti.zip.
+Basato su Thunderbird Android e K-9 Mail. Le licenze sono incluse nel file ANTLOOK-1.11.0-sorgenti.zip.
