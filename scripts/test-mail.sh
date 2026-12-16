@@ -48,6 +48,7 @@ for i in range(25):
         m.add_alternative("<h2>Programma della giornata</h2><p>We have received your request. Please check your account for the new message.</p>"+"<p>You can now review the schedule for your next meeting with the team.</p>"*16,subtype='html')
     else:m.add_alternative("<h2>Programma della giornata</h2><p>Ciao Ada, ci vediamo sabato alle 10?</p>"+"<p>Appuntamento con il gruppo in centro.</p>"*16,subtype='html')
     if i==0 and os.getenv('SUITE')=='pdf':
+        Path('/tmp/antlook-programma.pdf').write_bytes(pdf())
         m.add_attachment(pdf(),maintype='application',subtype='pdf',filename='programma.pdf')
     p=Path('/tmp/mailtest/data/Maildir/cur')/(str(1700000100-i)+'.test:2,'+('S' if i%2 else ''))
     p.write_bytes(m.as_bytes())

@@ -211,15 +211,19 @@ def test():
         tap(first,'^Save a copy$')
         create=screen('pdf-save',4)
         assert find(create,'programma.pdf') is not None
-        sh('input','keyevent','BACK')
-        preview=screen('pdf-back',2)
-        if find(preview,'Open with') is None:
-            sh('input','keyevent','BACK')
-            preview=screen('pdf-back-again',2)
+        tap(create,'^Save$')
+        preview=screen('pdf-back',4)
+        assert find(preview,'Open with') is not None
+        original=Path('/tmp/antlook-programma.pdf').read_bytes()
+        copy=subprocess.check_output(['adb','exec-out','cat','/sdcard/Download/programma.pdf'],timeout=20)
+        assert copy == original and copy.startswith(b'%PDF-'), 'PDF copy differs'
+        record('PDF SAVE BYTE MATCH PASS')
         tap(preview,'^Open with')
         chooser=screen('pdf-open-with',3)
         assert find(chooser,'Page 1 of 2') is None
-        record('PDF DOCUMENT PICKER AND CHOOSER PASS')
+        packages={n.get('package','') for n in chooser.iter('node')}
+        assert find(chooser,'programma.pdf') is not None or 'android' in packages
+        record('PDF DOCUMENT PICKER AND CHOOSER PASS '+str(sorted(packages)))
         return
     if 'selection' in sys.argv:
         channel_lines=sh('dumpsys','notification','--noredact').splitlines()
