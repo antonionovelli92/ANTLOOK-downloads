@@ -19,18 +19,24 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.tag_name == "v1.12.0" or (.draft and ((.name // "") | startswith("ANTLOOK 1.12.0 ")))) | .assets[] | [.name, .id] | @tsv' > /tmp/antlook-assets
-          grep -c '^ANTLOOK-1.12.0' /tmp/antlook-assets || true
+          gh api "repos/$GITHUB_REPOSITORY/releases" --jq '.[] | select(.tag_name == "v1.12.0" or (.draft and (.name | startswith("ANTLOOK 1.12.0 ")))) | .assets[] | [.name, .id] | @tsv' > /tmp/antlook-assets
           asset() {
             local id
             id=$(awk -v file="$1" '$1==file {print $2}' /tmp/antlook-assets)
-            [[ "$id" =~ ^[0-9]+$ ]] || { echo "Missing or duplicate attachment $1"; exit 1; }
+            [[ "$id" =~ ^[0-9]+$ ]]
             gh api "repos/$GITHUB_REPOSITORY/releases/assets/$id" -H "Accept: application/octet-stream" > "$2"
           }
           asset ANTLOOK-1.12.0.apk antlook.apk
           asset ANTLOOK-1.12.0-sorgenti.zip sources.zip
-          echo '4d77d1788fb60949e4d0f8ad2b579c36199c90ab4eee9b4c9b32684fa3057f56  antlook.apk' | sha256sum --check
-          echo 'e794cc9c77a446eb9f200c77f44a8437e6714e3f40cfcdcde34b615be99c283c  sources.zip' | sha256sum --check
+          echo 'c1a5f8cf5b18ad4785c435ae2a5fe706678e6f2a1ac4f011a8359ab95339ae17  antlook.apk' | sha256sum --check
+          echo '6f7ea3122414186a542a3f710385b475197c2515eee4af381863aeb8828e8878  sources.zip' | sha256sum --check
+          python3 - <<'PY'
+          from zipfile import ZipFile
+          with ZipFile('antlook.apk') as apk:
+              dex = b''.join(apk.read(n) for n in apk.namelist() if n.endswith('.dex'))
+              assert b'dbc09fdf-3541-4336-9940-d0972a2da0a6' in dex, 'Missing Microsoft public client identifier'
+              assert b'msauth://it.antlook.app/kd%2BXSkXN%2FPu63ITpkj8uCXpBXXw%3D' in dex, 'Wrong Microsoft redirect'
+          PY
       - uses: actions/cache/save@v4
         with:
           key: antlook-signed-${{ github.run_id }}
