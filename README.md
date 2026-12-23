@@ -1,8 +1,14 @@
 # ANTLOOK · Android
 
-[Scarica ANTLOOK 1.13.0 · APK](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.13.0/ANTLOOK-1.13.0.apk)
+[Scarica ANTLOOK 1.14.0 · APK](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.14.0/ANTLOOK-1.14.0.apk)
 
-L’APK aggiorna 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.3.0, 1.4.0, 1.5.0, 1.6.0, 1.7.0, 1.8.0, 1.9.0, 1.9.1, 1.10.0, 1.11.0 e 1.12.0 mantenendo la stessa firma. Per Hotmail e Outlook inserisci l’indirizzo completo, tocca Successivo e poi Accedi. Completa il login sulla pagina Microsoft. Controlla che l’accesso IMAP sia attivo in [Outlook.com](https://support.microsoft.com/it-it/outlook/pop-imap-and-smtp-settings-for-outlook-com).
+L’APK aggiorna 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.3.0, 1.4.0, 1.5.0, 1.6.0, 1.7.0, 1.8.0, 1.9.0, 1.9.1, 1.10.0, 1.11.0, 1.12.0 e 1.13.0 mantenendo la stessa firma. Per Hotmail e Outlook inserisci l’indirizzo completo, tocca Successivo e poi Accedi. Completa il login sulla pagina Microsoft. Controlla che l’accesso IMAP sia attivo in [Outlook.com](https://support.microsoft.com/it-it/outlook/pop-imap-and-smtp-settings-for-outlook-com).
+
+## 1.14.0 · Eventi dalla posta
+
+Per gli appuntamenti riconosciuti nel testo o in un invito .ics, **Salva nel calendario** mostra data, orario e luogo se disponibile. Controlla i dettagli prima di toccare. Se manca la durata viene proposta un’ora.
+
+In **Impostazioni → Calendario predefinito** puoi scegliere un calendario scrivibile del telefono, anche Google, oppure **Chiedi ogni volta**. Il riconoscimento avviene sul dispositivo. Il salvataggio diretto richiede accesso in lettura e scrittura ai calendari. Puoi usare **Apri in Calendario** senza concedere questi permessi ad ANTLOOK.
 
 ## 1.13.0 · Riepiloghi delle newsletter
 
