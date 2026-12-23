@@ -1,10 +1,14 @@
 # ANTLOOK · Android
 
-[Scarica ANTLOOK 1.12.0 per Android](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.12.0/ANTLOOK-1.12.0.apk)
+[Scarica ANTLOOK 1.13.0 · APK](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.13.0/ANTLOOK-1.13.0.apk)
 
-L’APK aggiorna 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.3.0, 1.4.0, 1.5.0, 1.6.0, 1.7.0, 1.8.0, 1.9.0, 1.9.1, 1.10.0 e 1.11.0 mantenendo la stessa firma. Per Hotmail e Outlook inserisci l’indirizzo completo, tocca Successivo e poi Accedi. Completa il login sulla pagina Microsoft. Controlla che l’accesso IMAP sia attivo in [Outlook.com](https://support.microsoft.com/it-it/outlook/pop-imap-and-smtp-settings-for-outlook-com).
+L’APK aggiorna 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.3.0, 1.4.0, 1.5.0, 1.6.0, 1.7.0, 1.8.0, 1.9.0, 1.9.1, 1.10.0, 1.11.0 e 1.12.0 mantenendo la stessa firma. Per Hotmail e Outlook inserisci l’indirizzo completo, tocca Successivo e poi Accedi. Completa il login sulla pagina Microsoft. Controlla che l’accesso IMAP sia attivo in [Outlook.com](https://support.microsoft.com/it-it/outlook/pop-imap-and-smtp-settings-for-outlook-com).
 
-## 1.12.0 · Caselle e scrittura
+## 1.13.0 · Riepiloghi delle newsletter
+
+Con **Riassumi**, ANTLOOK filtra i recapiti e cerca le informazioni utili nella mail. Se trova poco testo, può leggere i banner già caricati direttamente sul dispositivo. Verifica scadenze, prezzi e codici nell’originale.
+
+## Versione precedente 1.12.0 · Caselle e scrittura
 
 - In **Impostazioni** trovi **Foto profilo** e l’interruttore **Foto nell’elenco mail**. Se lo spegni, la lista usa lo spazio delle immagini per il testo. La foto della casella resta al suo posto.
 - **Promemoria** è una voce dell’elenco delle cartelle. Il pannello delle foto si apre già centrato.
@@ -162,6 +166,6 @@ Da Android 12 con accelerazione hardware la sfocatura dietro la barra di ricerca
 
 La verifica della versione 1.4.0 include [aggiornamento e avvio](https://github.com/antonionovelli92/ANTLOOK-downloads/actions/runs/49388121412/job/152004752546), [gesti e filtri](https://github.com/antonionovelli92/ANTLOOK-downloads/actions/runs/49388121412/job/152004752487) e [posta e bozze](https://github.com/antonionovelli92/ANTLOOK-downloads/actions/runs/49389310610). La prova usa un emulatore Android 36 e una casella IMAP di prova. La consegna a schermo spento e la sincronizzazione con Hotmail vanno verificate sul dispositivo. L’accesso Google resta da configurare.
 
-[APK, checksum e archivio completo dei sorgenti](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/tag/v1.12.0)
+[Archivio della versione 1.12.0](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/tag/v1.12.0)
 
 Basato su Thunderbird Android e K-9 Mail. Le licenze sono incluse nel file ANTLOOK-1.12.0-sorgenti.zip.
