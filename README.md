@@ -1,8 +1,12 @@
 # ANTLOOK · Android
 
-[Scarica ANTLOOK 1.15.0 · APK](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.15.0/ANTLOOK-1.15.0.apk)
+[Scarica ANTLOOK 1.15.1 · APK](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.15.1/ANTLOOK-1.15.1.apk)
 
-L’APK aggiorna 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.3.0, 1.4.0, 1.5.0, 1.6.0, 1.7.0, 1.8.0, 1.9.0, 1.9.1, 1.10.0, 1.11.0, 1.12.0, 1.13.0 e 1.14.0 mantenendo la stessa firma. Per Hotmail e Outlook inserisci l’indirizzo completo, tocca Successivo e poi Accedi. Completa il login sulla pagina Microsoft. Controlla che l’accesso IMAP sia attivo in [Outlook.com](https://support.microsoft.com/it-it/outlook/pop-imap-and-smtp-settings-for-outlook-com).
+L’APK aggiorna 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.3.0, 1.4.0, 1.5.0, 1.6.0, 1.7.0, 1.8.0, 1.9.0, 1.9.1, 1.10.0, 1.11.0, 1.12.0, 1.13.0, 1.14.0 e 1.15.0 mantenendo la stessa firma. Per Hotmail e Outlook inserisci l’indirizzo completo, tocca Successivo e poi Accedi. Completa il login sulla pagina Microsoft. Controlla che l’accesso IMAP sia attivo in [Outlook.com](https://support.microsoft.com/it-it/outlook/pop-imap-and-smtp-settings-for-outlook-com).
+
+## 1.15.1 · Lettura e immagini
+
+Il testo resta visibile quando l’anteprima lascia spazio al messaggio completo. Per caricare le immagini delle newsletter con indirizzi HTTP, il lettore usa HTTPS e rispetta le preferenze dell’account. Nessun nuovo permesso.
 
 ## 1.15.0 · Gesti e lettura
 
