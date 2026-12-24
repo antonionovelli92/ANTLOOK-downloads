@@ -1,8 +1,16 @@
 # ANTLOOK · Android
 
-[Scarica ANTLOOK 1.14.0 · APK](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.14.0/ANTLOOK-1.14.0.apk)
+[Scarica ANTLOOK 1.15.0 · APK](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.15.0/ANTLOOK-1.15.0.apk)
 
-L’APK aggiorna 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.3.0, 1.4.0, 1.5.0, 1.6.0, 1.7.0, 1.8.0, 1.9.0, 1.9.1, 1.10.0, 1.11.0, 1.12.0 e 1.13.0 mantenendo la stessa firma. Per Hotmail e Outlook inserisci l’indirizzo completo, tocca Successivo e poi Accedi. Completa il login sulla pagina Microsoft. Controlla che l’accesso IMAP sia attivo in [Outlook.com](https://support.microsoft.com/it-it/outlook/pop-imap-and-smtp-settings-for-outlook-com).
+L’APK aggiorna 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.3.0, 1.4.0, 1.5.0, 1.6.0, 1.7.0, 1.8.0, 1.9.0, 1.9.1, 1.10.0, 1.11.0, 1.12.0, 1.13.0 e 1.14.0 mantenendo la stessa firma. Per Hotmail e Outlook inserisci l’indirizzo completo, tocca Successivo e poi Accedi. Completa il login sulla pagina Microsoft. Controlla che l’accesso IMAP sia attivo in [Outlook.com](https://support.microsoft.com/it-it/outlook/pop-imap-and-smtp-settings-for-outlook-com).
+
+## 1.15.0 · Gesti e lettura
+
+Con uno scorrimento breve compaiono solo le icone. A destra puoi cambiare lo stato di lettura o impostare un promemoria. A sinistra trovi Altro, la bandierina e il cestino.
+
+Scorri a fondo verso sinistra e rilascia per spostare la mail nel Cestino. Per annullare il gesto, torna indietro prima di sollevare il dito. Lo spostamento automatico è disattivato in Spam, nel Cestino e per gli account senza cestino configurato.
+
+Migliorato l’aggiornamento della lista dopo l’apertura da una notifica. Il filtro Non lette vuoto nasconde Carica altri messaggi e la dock resta ferma durante l’aggiornamento. Nessun nuovo permesso.
 
 ## 1.14.0 · Eventi dalla posta
 
