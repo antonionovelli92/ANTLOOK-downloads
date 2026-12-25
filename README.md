@@ -1,8 +1,14 @@
 # ANTLOOK · Android
 
-[Scarica ANTLOOK 1.15.4 · APK](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.15.4/ANTLOOK-1.15.4.apk)
+[Scarica ANTLOOK 1.15.5 · APK](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.15.5/ANTLOOK-1.15.5.apk)
 
-L’APK aggiorna 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.3.0, 1.4.0, 1.5.0, 1.6.0, 1.7.0, 1.8.0, 1.9.0, 1.9.1, 1.10.0, 1.11.0, 1.12.0, 1.13.0, 1.14.0, 1.15.0, 1.15.1, 1.15.2 e 1.15.3 mantenendo la stessa firma. Per Hotmail e Outlook inserisci l’indirizzo completo, tocca Successivo e poi Accedi. Completa il login sulla pagina Microsoft. Controlla che l’accesso IMAP sia attivo in [Outlook.com](https://support.microsoft.com/it-it/outlook/pop-imap-and-smtp-settings-for-outlook-com).
+L’APK aggiorna 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.3.0, 1.4.0, 1.5.0, 1.6.0, 1.7.0, 1.8.0, 1.9.0, 1.9.1, 1.10.0, 1.11.0, 1.12.0, 1.13.0, 1.14.0, 1.15.0, 1.15.1, 1.15.2, 1.15.3 e 1.15.4 mantenendo la stessa firma. Per Hotmail e Outlook inserisci l’indirizzo completo, tocca Successivo e poi Accedi. Completa il login sulla pagina Microsoft. Controlla che l’accesso IMAP sia attivo in [Outlook.com](https://support.microsoft.com/it-it/outlook/pop-imap-and-smtp-settings-for-outlook-com).
+
+## 1.15.5 · Biglietti e lettura
+
+Quando una mail contiene link diretti per salvare biglietti su Google Wallet, puoi aprirli dal messaggio. Se i link sono più di uno, li trovi numerati. Il salvataggio si conferma in Wallet. PDF e codici QR da soli restano consultabili nella mail.
+
+Sul Fold aperto in orizzontale, la scheda degli allegati lascia spazio alla barra dei comandi laterale. L’oggetto resta fermo quando appare Riassumi. Riflessi più uniformi sulle barre e sui pulsanti, contrasto migliorato per alcuni loghi in tema scuro. Migliorata la lettura degli indirizzi incollati insieme. Nessun nuovo permesso.
 
 ## 1.15.4 · Indicatori nella posta in arrivo
 
