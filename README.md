@@ -1,8 +1,12 @@
 # ANTLOOK · Android
 
-[Scarica ANTLOOK 1.15.3 · APK](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.15.3/ANTLOOK-1.15.3.apk)
+[Scarica ANTLOOK 1.15.4 · APK](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.15.4/ANTLOOK-1.15.4.apk)
 
-L’APK aggiorna 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.3.0, 1.4.0, 1.5.0, 1.6.0, 1.7.0, 1.8.0, 1.9.0, 1.9.1, 1.10.0, 1.11.0, 1.12.0, 1.13.0, 1.14.0, 1.15.0, 1.15.1 e 1.15.2 mantenendo la stessa firma. Per Hotmail e Outlook inserisci l’indirizzo completo, tocca Successivo e poi Accedi. Completa il login sulla pagina Microsoft. Controlla che l’accesso IMAP sia attivo in [Outlook.com](https://support.microsoft.com/it-it/outlook/pop-imap-and-smtp-settings-for-outlook-com).
+L’APK aggiorna 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.3.0, 1.4.0, 1.5.0, 1.6.0, 1.7.0, 1.8.0, 1.9.0, 1.9.1, 1.10.0, 1.11.0, 1.12.0, 1.13.0, 1.14.0, 1.15.0, 1.15.1, 1.15.2 e 1.15.3 mantenendo la stessa firma. Per Hotmail e Outlook inserisci l’indirizzo completo, tocca Successivo e poi Accedi. Completa il login sulla pagina Microsoft. Controlla che l’accesso IMAP sia attivo in [Outlook.com](https://support.microsoft.com/it-it/outlook/pop-imap-and-smtp-settings-for-outlook-com).
+
+## 1.15.4 · Indicatori nella posta in arrivo
+
+Le frecce a sinistra distinguono risposte e inoltri, anche senza foto dei mittenti. La freccia cerchiata apre una conversazione e la bandierina ha una zona di tocco separata. La barra di ricerca lascia intravedere i messaggi durante lo scorrimento. Le anteprime filtrano alcune righe decorative delle newsletter. Nessun nuovo permesso.
 
 ## 1.15.3 · Ricerca e lettura
 
