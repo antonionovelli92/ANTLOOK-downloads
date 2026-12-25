@@ -1,8 +1,16 @@
 # ANTLOOK · Android
 
-[Scarica ANTLOOK 1.15.6 · APK](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.15.6/ANTLOOK-1.15.6.apk)
+[Scarica ANTLOOK 1.15.7 · APK](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.15.7/ANTLOOK-1.15.7.apk)
 
-L’APK aggiorna 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.3.0, 1.4.0, 1.5.0, 1.6.0, 1.7.0, 1.8.0, 1.9.0, 1.9.1, 1.10.0, 1.11.0, 1.12.0, 1.13.0, 1.14.0, 1.15.0, 1.15.1, 1.15.2, 1.15.3, 1.15.4 e 1.15.5 mantenendo la stessa firma. Per Hotmail e Outlook inserisci l’indirizzo completo, tocca Successivo e poi Accedi. Completa il login sulla pagina Microsoft. Controlla che l’accesso IMAP sia attivo in [Outlook.com](https://support.microsoft.com/it-it/outlook/pop-imap-and-smtp-settings-for-outlook-com).
+L’APK aggiorna 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.3.0, 1.4.0, 1.5.0, 1.6.0, 1.7.0, 1.8.0, 1.9.0, 1.9.1, 1.10.0, 1.11.0, 1.12.0, 1.13.0, 1.14.0, 1.15.0, 1.15.1, 1.15.2, 1.15.3, 1.15.4, 1.15.5 e 1.15.6 mantenendo la stessa firma. Per Hotmail e Outlook inserisci l’indirizzo completo, tocca Successivo e poi Accedi. Completa il login sulla pagina Microsoft. Controlla che l’accesso IMAP sia attivo in [Outlook.com](https://support.microsoft.com/it-it/outlook/pop-imap-and-smtp-settings-for-outlook-com).
+
+## 1.15.7 · Agenda giornaliera e widget
+
+Tocca un giorno per vedere le ore e scorri di lato per cambiare data. Su schermi larghi puoi tenere il mese a sinistra e la giornata a destra.
+
+Il widget del mese affianca i prossimi impegni quando lo allarghi. Quello dell’agenda mostra più impegni quando lo allunghi. Tocca ◐ per cambiare lo sfondo. In Impostazioni → Calendario predefinito puoi scegliere se il tocco apre ANTLOOK o Google Calendar.
+
+Sono visibili gli eventi condivisi con il calendario Android e i promemoria di ANTLOOK. Il widget nasconde il titolo degli eventi privati. Nessun nuovo permesso e nessuna notifica aggiuntiva per gli appuntamenti.
 
 ## 1.15.6 · Calendario e posta
 
