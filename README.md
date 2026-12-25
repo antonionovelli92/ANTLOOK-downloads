@@ -1,8 +1,12 @@
 # ANTLOOK · Android
 
-[Scarica ANTLOOK 1.15.11 · APK](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.15.11/ANTLOOK-1.15.11.apk)
+[Scarica ANTLOOK 1.15.12 · APK](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.15.12/ANTLOOK-1.15.12.apk)
 
-L’APK aggiorna 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.3.0, 1.4.0, 1.5.0, 1.6.0, 1.7.0, 1.8.0, 1.9.0, 1.9.1, 1.10.0, 1.11.0, 1.12.0, 1.13.0, 1.14.0, 1.15.0, 1.15.1, 1.15.2, 1.15.3, 1.15.4, 1.15.5, 1.15.6, 1.15.7, 1.15.8, 1.15.9 e 1.15.10 mantenendo la stessa firma. Per Hotmail e Outlook inserisci l’indirizzo completo, tocca Successivo e poi Accedi. Completa il login sulla pagina Microsoft. Controlla che l’accesso IMAP sia attivo in [Outlook.com](https://support.microsoft.com/it-it/outlook/pop-imap-and-smtp-settings-for-outlook-com).
+L’APK aggiorna 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.3.0, 1.4.0, 1.5.0, 1.6.0, 1.7.0, 1.8.0, 1.9.0, 1.9.1, 1.10.0, 1.11.0, 1.12.0, 1.13.0, 1.14.0, 1.15.0, 1.15.1, 1.15.2, 1.15.3, 1.15.4, 1.15.5, 1.15.6, 1.15.7, 1.15.8, 1.15.9, 1.15.10 e 1.15.11 mantenendo la stessa firma. Per Hotmail e Outlook inserisci l’indirizzo completo, tocca Successivo e poi Accedi. Completa il login sulla pagina Microsoft. Controlla che l’accesso IMAP sia attivo in [Outlook.com](https://support.microsoft.com/it-it/outlook/pop-imap-and-smtp-settings-for-outlook-com).
+
+## 1.15.12 · Nuovo evento
+
+Tocca la data di inizio o fine per aprire il calendario nella scheda dell’evento. Puoi scorrere tra i mesi oppure toccare il mese e l’anno per scegliere un periodo diverso. Tocca l’ora per regolare ore e minuti. La spunta conferma il salvataggio nel calendario selezionato.
 
 ## 1.15.11 · Agenda e posta
 
