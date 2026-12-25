@@ -1,14 +1,20 @@
 # ANTLOOK · Android
 
-[Scarica ANTLOOK 1.15.7 · APK](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.15.7/ANTLOOK-1.15.7.apk)
+[Scarica ANTLOOK 1.15.8 · APK](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.15.8/ANTLOOK-1.15.8.apk)
 
-L’APK aggiorna 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.3.0, 1.4.0, 1.5.0, 1.6.0, 1.7.0, 1.8.0, 1.9.0, 1.9.1, 1.10.0, 1.11.0, 1.12.0, 1.13.0, 1.14.0, 1.15.0, 1.15.1, 1.15.2, 1.15.3, 1.15.4, 1.15.5 e 1.15.6 mantenendo la stessa firma. Per Hotmail e Outlook inserisci l’indirizzo completo, tocca Successivo e poi Accedi. Completa il login sulla pagina Microsoft. Controlla che l’accesso IMAP sia attivo in [Outlook.com](https://support.microsoft.com/it-it/outlook/pop-imap-and-smtp-settings-for-outlook-com).
+L’APK aggiorna 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.3.0, 1.4.0, 1.5.0, 1.6.0, 1.7.0, 1.8.0, 1.9.0, 1.9.1, 1.10.0, 1.11.0, 1.12.0, 1.13.0, 1.14.0, 1.15.0, 1.15.1, 1.15.2, 1.15.3, 1.15.4, 1.15.5, 1.15.6 e 1.15.7 mantenendo la stessa firma. Per Hotmail e Outlook inserisci l’indirizzo completo, tocca Successivo e poi Accedi. Completa il login sulla pagina Microsoft. Controlla che l’accesso IMAP sia attivo in [Outlook.com](https://support.microsoft.com/it-it/outlook/pop-imap-and-smtp-settings-for-outlook-com).
+
+## 1.15.8 · Widget e calendario
+
+In Impostazioni → Eventi e promemoria puoi scegliere il formato del testo (Piccolo, Medio o Grande), impostare separatamente il tema dell’agenda e del mese e decidere se il tocco apre ANTLOOK o Google Calendar. Il tema automatico segue il telefono. I controlli lasciano più spazio agli eventi sulla Home.
+
+Il widget dà priorità agli impegni in corso e ai prossimi appuntamenti, fino a 30 giorni in avanti. Quando c’è spazio, conserva in grigio gli impegni conclusi oggi. Nella vista oraria le fasce passate hanno uno sfondo più tenue. La lista si aggiorna con il calendario del telefono e alla fine degli impegni, secondo i tempi di Android. Nessuna notifica aggiuntiva. Nel mese dell’app, fino a tre indicatori riprendono i colori degli appuntamenti di ciascun giorno.
 
 ## 1.15.7 · Agenda giornaliera e widget
 
 Tocca un giorno per vedere le ore e scorri di lato per cambiare data. Su schermi larghi puoi tenere il mese a sinistra e la giornata a destra.
 
-Il widget del mese affianca i prossimi impegni quando lo allarghi. Quello dell’agenda mostra più impegni quando lo allunghi. Tocca ◐ per cambiare lo sfondo. In Impostazioni → Calendario predefinito puoi scegliere se il tocco apre ANTLOOK o Google Calendar.
+Il widget del mese affianca i prossimi impegni quando lo allarghi. Quello dell’agenda mostra più impegni quando lo allunghi. In Impostazioni → Calendario predefinito puoi scegliere se il tocco apre ANTLOOK o Google Calendar.
 
 Sono visibili gli eventi condivisi con il calendario Android e i promemoria di ANTLOOK. Il widget nasconde il titolo degli eventi privati. Nessun nuovo permesso e nessuna notifica aggiuntiva per gli appuntamenti.
 
