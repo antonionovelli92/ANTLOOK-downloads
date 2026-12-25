@@ -1,8 +1,16 @@
 # ANTLOOK · Android
 
-[Scarica ANTLOOK 1.15.5 · APK](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.15.5/ANTLOOK-1.15.5.apk)
+[Scarica ANTLOOK 1.15.6 · APK](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.15.6/ANTLOOK-1.15.6.apk)
 
-L’APK aggiorna 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.3.0, 1.4.0, 1.5.0, 1.6.0, 1.7.0, 1.8.0, 1.9.0, 1.9.1, 1.10.0, 1.11.0, 1.12.0, 1.13.0, 1.14.0, 1.15.0, 1.15.1, 1.15.2, 1.15.3 e 1.15.4 mantenendo la stessa firma. Per Hotmail e Outlook inserisci l’indirizzo completo, tocca Successivo e poi Accedi. Completa il login sulla pagina Microsoft. Controlla che l’accesso IMAP sia attivo in [Outlook.com](https://support.microsoft.com/it-it/outlook/pop-imap-and-smtp-settings-for-outlook-com).
+L’APK aggiorna 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.3.0, 1.4.0, 1.5.0, 1.6.0, 1.7.0, 1.8.0, 1.9.0, 1.9.1, 1.10.0, 1.11.0, 1.12.0, 1.13.0, 1.14.0, 1.15.0, 1.15.1, 1.15.2, 1.15.3, 1.15.4 e 1.15.5 mantenendo la stessa firma. Per Hotmail e Outlook inserisci l’indirizzo completo, tocca Successivo e poi Accedi. Completa il login sulla pagina Microsoft. Controlla che l’accesso IMAP sia attivo in [Outlook.com](https://support.microsoft.com/it-it/outlook/pop-imap-and-smtp-settings-for-outlook-com).
+
+## 1.15.6 · Calendario e posta
+
+Dal menu laterale puoi aprire il Calendario. Riunisce i promemoria di ANTLOOK e, se concedi l’accesso, gli eventi dei calendari visibili sul dispositivo. Sulla Home puoi aggiungere due widget, uno con i prossimi impegni e uno con il mese.
+
+Puoi scegliere da zero a sei righe di anteprima nelle impostazioni della lista. Aggiornati i loghi dei mittenti e i pulsanti delle categorie. Con più account puoi estendere la ricerca a tutte le caselle dalla freccia accanto al testo cercato.
+
+La lingua dei messaggi viene riconosciuta sul dispositivo. Per tradurre in italiano può essere necessario scaricare un modello. Nessun nuovo permesso.
 
 ## 1.15.5 · Biglietti e lettura
 
