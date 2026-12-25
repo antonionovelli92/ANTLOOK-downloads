@@ -1,8 +1,16 @@
 # ANTLOOK · Android
 
-[Scarica ANTLOOK 1.15.8 · APK](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.15.8/ANTLOOK-1.15.8.apk)
+[Scarica ANTLOOK 1.15.9 · APK](https://github.com/antonionovelli92/ANTLOOK-downloads/releases/download/v1.15.9/ANTLOOK-1.15.9.apk)
 
-L’APK aggiorna 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.3.0, 1.4.0, 1.5.0, 1.6.0, 1.7.0, 1.8.0, 1.9.0, 1.9.1, 1.10.0, 1.11.0, 1.12.0, 1.13.0, 1.14.0, 1.15.0, 1.15.1, 1.15.2, 1.15.3, 1.15.4, 1.15.5, 1.15.6 e 1.15.7 mantenendo la stessa firma. Per Hotmail e Outlook inserisci l’indirizzo completo, tocca Successivo e poi Accedi. Completa il login sulla pagina Microsoft. Controlla che l’accesso IMAP sia attivo in [Outlook.com](https://support.microsoft.com/it-it/outlook/pop-imap-and-smtp-settings-for-outlook-com).
+L’APK aggiorna 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.3.0, 1.4.0, 1.5.0, 1.6.0, 1.7.0, 1.8.0, 1.9.0, 1.9.1, 1.10.0, 1.11.0, 1.12.0, 1.13.0, 1.14.0, 1.15.0, 1.15.1, 1.15.2, 1.15.3, 1.15.4, 1.15.5, 1.15.6, 1.15.7 e 1.15.8 mantenendo la stessa firma. Per Hotmail e Outlook inserisci l’indirizzo completo, tocca Successivo e poi Accedi. Completa il login sulla pagina Microsoft. Controlla che l’accesso IMAP sia attivo in [Outlook.com](https://support.microsoft.com/it-it/outlook/pop-imap-and-smtp-settings-for-outlook-com).
+
+## 1.15.9 · Appuntamenti e widget
+
+Il pulsante + apre l’editor di ANTLOOK. Puoi scegliere un calendario scrivibile del telefono, una data o un intervallo di più giorni, orari, luogo e note. Impostazioni → Calendario predefinito salva la destinazione preferita. Puoi anche scegliere di creare gli eventi in un’altra app.
+
+Tocca un’altra data per vedere gli impegni sotto il mese. Tocca di nuovo il giorno selezionato per aprire gli orari. Sullo schermo ampio il mese e le ore restano affiancati.
+
+In Impostazioni → Eventi e promemoria trovi tre livelli di trasparenza. Il widget adatta data, righe e colonne allo spazio disponibile e indica quanti altri appuntamenti ci sono. L’app non aggiunge avvisi agli eventi.
 
 ## 1.15.8 · Widget e calendario
 
